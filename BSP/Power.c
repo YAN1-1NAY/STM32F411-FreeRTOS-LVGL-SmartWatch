@@ -13,14 +13,14 @@ void Power_Pins_Init(void)
 	
 	HAL_GPIO_WritePin(POWER_PORT,POWER_PIN,GPIO_PIN_RESET);
 	
-	//Power_Pin -> PA3
+	// 电源控制引脚：PA3
 	GPIO_InitStruct.Pin = POWER_PIN;
 	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
 	GPIO_InitStruct.Pull = GPIO_NOPULL;
 	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
 	HAL_GPIO_Init(POWER_PORT,&GPIO_InitStruct);
 	
-	//Charge_Pin -> PA2
+	// 充电检测引脚：PA2
 	GPIO_InitStruct.Pin = CHARGE_PIN;
 	GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
 	GPIO_InitStruct.Pull = GPIO_NOPULL;
@@ -39,7 +39,7 @@ void Power_DisEnable(void)
 	HAL_GPIO_WritePin(POWER_PORT,POWER_PIN,GPIO_PIN_SET);
 }
 
-uint8_t ChargeCheck()//1:charging
+uint8_t ChargeCheck()// 1：正在充电
 {
 	return HAL_GPIO_ReadPin(CHARGE_PORT,CHARGE_PIN);
 }

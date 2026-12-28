@@ -15,53 +15,41 @@ iic_bus_t MPU_bus =
 
 
 /**************************************************************************/
-/*!
-    @brief  initialize the iic port connect with MPU6050
-
-    @param  NULL
-*/
+/* 初始化与 MPU6050 连接的 I2C 引脚。 */
 /**************************************************************************/
 void MPU_INT_Pin_Init()
 {
 	GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-  /* GPIO Ports Clock Enable */
+  /* 使能 GPIO 端口时钟 */
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
-  /*Configure GPIO pin : PB12 */
+  /* 配置 PB12 引脚 */
   GPIO_InitStruct.Pin = GPIO_PIN_12;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /* EXTI interrupt init*/
+  /* 初始化外部中断 */
   HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 }
 
 
 /**************************************************************************/
-/*!
-    @brief  initialize the motion function of MPU6050
-
-    @param  NULL
-*/
+/* 初始化 MPU6050 运动检测功能。 */
 /**************************************************************************/
 void MPU_Motion_Init(void)			
 {
-    MPU_Write_Byte(MPU_MOTION_DET_REG,0x01);    //set the acceleration threshold is (LSB*2)mg
-    MPU_Write_Byte(MPU_MOTION_DUR_REG,0x01);    //Acceleration detection time is ()ms 
-    MPU_Write_Byte(MPU_INTBP_CFG_REG,0X90);     //INT Pin active low level, reset until 50us
-    MPU_Write_Byte(MPU_INT_EN_REG,0x40);       	//enable INT
+    MPU_Write_Byte(MPU_MOTION_DET_REG,0x01);    // 设置加速度阈值，单位为 2 mg/LSB
+    MPU_Write_Byte(MPU_MOTION_DUR_REG,0x01);    // 设置加速度检测时间（ms）
+    MPU_Write_Byte(MPU_INTBP_CFG_REG,0X90);     // INT 引脚低电平有效，50 us 后复位
+    MPU_Write_Byte(MPU_INT_EN_REG,0x40);       	// 使能中断
 }
 
 
 /**************************************************************************/
-/*!
-    @brief  initialize the IIC bus
-
-    @param  NULL
-*/
+/* 初始化 I2C 总线。 */
 /**************************************************************************/
 void MPU_Bus_Init(void)
 {
@@ -71,13 +59,7 @@ void MPU_Bus_Init(void)
 
 
 /**************************************************************************/
-/*!
-    @brief  init the MPU6050
-
-    @param  NULL
-
-    @return 0 if success
-*/
+/* 初始化 MPU6050，成功返回 0。 */
 /**************************************************************************/
 u8 MPU_Init(void)
 { 
@@ -85,23 +67,23 @@ u8 MPU_Init(void)
 	
 	MPU_Bus_Init();
 	
-	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0X80);	//��λMPU6050
+	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0X80);	//复位MPU6050
   delay_ms(100);
-	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0X00);	//����MPU6050 
-	MPU_Set_Gyro_Fsr(3);										//G������, 2000dps
-	MPU_Set_Accel_Fsr(2);										//A������, 8g
-	MPU_Set_Rate(50);												//������50Hz
-	MPU_Write_Byte(MPU_INT_EN_REG,0X00);		//�ر������ж�
-	MPU_Write_Byte(MPU_USER_CTRL_REG,0X00);	//IIC��ģʽ�ر�
-	MPU_Write_Byte(MPU_FIFO_EN_REG,0X00);		//dis FIFO
-	MPU_Write_Byte(MPU_INTBP_CFG_REG,0X80);	//INT active low
+	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0X00);	//唤醒MPU6050 
+	MPU_Set_Gyro_Fsr(3);										//G传感器, 2000dps
+	MPU_Set_Accel_Fsr(2);										//A传感器, 8g
+	MPU_Set_Rate(50);												//采样率50Hz
+	MPU_Write_Byte(MPU_INT_EN_REG,0X00);		//关闭所有中断
+	MPU_Write_Byte(MPU_USER_CTRL_REG,0X00);	//IIC主模式关闭
+	MPU_Write_Byte(MPU_FIFO_EN_REG,0X00);		// 禁用 FIFO
+	MPU_Write_Byte(MPU_INTBP_CFG_REG,0X80);	// INT 低电平有效
 	
 	res=MPU_Read_Byte(MPU_DEVICE_ID_REG);
 	if(res==MPU_ADDR)//ID
 	{
-		MPU_Write_Byte(MPU_PWR_MGMT1_REG,0X28);	//SET the internal 8MHz,sleep=0,cycle=1,TEMP_DIS=1//low power modes
-		MPU_Write_Byte(MPU_PWR_MGMT2_REG,0X87);	//enable accelerometer,disanable gyroscope,set the wake up frequence=20Hz
-		MPU_Set_Rate(50);												//������50Hz
+		MPU_Write_Byte(MPU_PWR_MGMT1_REG,0X28);	// 内部 8 MHz 时钟，sleep=0、cycle=1、TEMP_DIS=1，进入低功耗模式
+		MPU_Write_Byte(MPU_PWR_MGMT2_REG,0X87);	// 启用加速度计，禁用陀螺仪，设置 20 Hz 唤醒频率
+		MPU_Set_Rate(50);												//采样率50Hz
  	}else return 1;
 	
 	MPU_Motion_Init();
@@ -113,13 +95,13 @@ u8 MPU_Init(void)
 
 void MPU_Sleep()
 {
-	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0x48);//sleep=1,cycle=0,temp_dis=1,internal 8MHz
+	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0x48);// sleep=1、cycle=0、temp_dis=1，内部 8 MHz 时钟
 }
 
 void MPU_Wakeup()
 {
-	//low power modes
-	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0x28);//sleep=0,cycle=1,temp_dis=1,internal 8MHz
+	// 低功耗模式
+	MPU_Write_Byte(MPU_PWR_MGMT1_REG,0x28);// sleep=0、cycle=1、temp_dis=1，内部 8 MHz 时钟
 }
 
 uint8_t MPU_Read_Status()
@@ -130,11 +112,11 @@ uint8_t MPU_Read_Status()
 
 /**************************************************************************/
 /*
-    @brief  ����MPU6050�����Ǵ����������̷�Χ
+    @brief  设置MPU6050陀螺仪传感器满量程范围
 
     @param  fsr:0,+250dps;1,500dps;2,+1000dps;3,+2000dps
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Set_Gyro_Fsr(u8 fsr)
@@ -145,11 +127,11 @@ u8 MPU_Set_Gyro_Fsr(u8 fsr)
 
 /**************************************************************************/
 /*
-    @brief  ����MPU6050�����ֵ�ͨ�˲���
+    @brief  设置MPU6050的数字低通滤波器
 
-    @param  fsr:��ͨ�˲���Ƶ��(Hz)
+    @param  fsr:低通滤波器频率(Hz)
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Set_Accel_Fsr(u8 fsr)
@@ -160,11 +142,11 @@ u8 MPU_Set_Accel_Fsr(u8 fsr)
 
 /**************************************************************************/
 /*
-    @brief  ����MPU6050�ĵ�ͨ�˲���
+    @brief  设置MPU6050的低通滤波器
 
     @param  lpf: Hz
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Set_LPF(u16 lpf)
@@ -182,11 +164,11 @@ u8 MPU_Set_LPF(u16 lpf)
 
 /**************************************************************************/
 /*
-    @brief  ����MPU6050�Ĳ�����
+    @brief  设置MPU6050的采样率
 
     @param  rate: 4~1000 Hz
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Set_Rate(u16 rate)
@@ -201,11 +183,11 @@ u8 MPU_Set_Rate(u16 rate)
 
 /**************************************************************************/
 /*
-    @brief  ��ȡMPU6050�¶�ֵ
+    @brief  获取MPU6050温度值
 
-    @param  NULL
+    @param  无
 
-    @return temperature (short)
+    @return 温度值（short）
 */
 /**************************************************************************/
 short MPU_Get_Temperature(void)
@@ -222,11 +204,11 @@ short MPU_Get_Temperature(void)
 
 /**************************************************************************/
 /*
-    @brief  ��ȡMPU6050������ԭʼֵ
+    @brief  获取MPU6050陀螺仪原始值
 
-    @param  NULL
+    @param  无
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Get_Gyroscope(short *gx,short *gy,short *gz)
@@ -245,11 +227,11 @@ u8 MPU_Get_Gyroscope(short *gx,short *gy,short *gz)
 
 /**************************************************************************/
 /*
-    @brief  ��ȡMPU6050���ٶ�ԭʼֵ
+    @brief  获取MPU6050加速度原始值
 
-    @param  NULL
+    @param  无
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Get_Accelerometer(short *ax,short *ay,short *az)
@@ -267,14 +249,14 @@ u8 MPU_Get_Accelerometer(short *ax,short *ay,short *az)
 
 /**************************************************************************/
 /*
-    @brief  IIC����д
+    @brief  IIC连续写
 
-    @param  addr:������ַ
-    @param  reg:�Ĵ�����ַ
-	@param  len:д�볤��
-	@param  buf:������
+    @param  addr:器件地址
+    @param  reg:寄存器地址
+	@param  len:写入长度
+	@param  buf:数据区
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Write_Len(u8 addr,u8 reg,u8 len,u8 *buf)
@@ -304,12 +286,12 @@ u8 MPU_Write_Len(u8 addr,u8 reg,u8 len,u8 *buf)
 
 /**************************************************************************/
 /*
-    @brief  IICд���ֽ�
+    @brief  IIC写单字节
 
-    @param  reg:�Ĵ�����ַ
-	@param  data:����(uint8_t)
+    @param  reg:寄存器地址
+	@param  data:数据(uint8_t)
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Write_Byte(u8 reg,u8 data) 				 
@@ -336,11 +318,11 @@ u8 MPU_Write_Byte(u8 reg,u8 data)
 
 /**************************************************************************/
 /*
-    @brief  IIC�����ֽ�
+    @brief  IIC读单字节
 
-    @param  reg:�Ĵ�����ַ
+    @param  reg:寄存器地址
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Read_Byte(u8 reg)
@@ -363,14 +345,14 @@ u8 MPU_Read_Byte(u8 reg)
 
 /**************************************************************************/
 /*
-    @brief  IIC������
+    @brief  IIC连续读
 
-    @param  addr:������ַ
-    @param  reg:�Ĵ�����ַ
-	@param  len:д�볤��
-	@param  buf:������
+    @param  addr:器件地址
+    @param  reg:寄存器地址
+	@param  len:写入长度
+	@param  buf:数据区
 
-    @return 0 if success
+    @return 成功返回 0
 */
 /**************************************************************************/
 u8 MPU_Read_Len(u8 addr,u8 reg,u8 len,u8 *buf)
@@ -426,14 +408,7 @@ uint8_t MPU_Read_Multi_Byte(uint8_t addr, uint8_t length, uint8_t buff[])
 
 
 /**************************************************************************/
-/*
-    @brief  get the roll and pitch
-
-    @param  roll:roll(float)
-    @param  pitch:pitch(float)
-
-    @return NULL
-*/
+/* 获取横滚角 roll 和俯仰角 pitch。 */
 /**************************************************************************/
 void MPU_Get_Angles(float * roll,float * pitch)
 {
@@ -445,13 +420,7 @@ void MPU_Get_Angles(float * roll,float * pitch)
 
 
 /**************************************************************************/
-/*
-    @brief  check the MPU6050 is horizontal or not
-
-    @param  NULL
-
-    @return 1 if is horizontal
-*/
+/* 检查 MPU6050 是否水平放置，水平时返回 1。 */
 /**************************************************************************/
 uint8_t MPU_isHorizontal(void)
 {

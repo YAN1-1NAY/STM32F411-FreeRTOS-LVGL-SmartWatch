@@ -2,7 +2,7 @@
 #include "sys.h"
  
 /* 
-//roughly delay
+//ç²—ç•¥å»¶æ—¶
 void delay_us(u32 nus)
 {		
 	u32 i;
@@ -11,8 +11,8 @@ void delay_us(u32 nus)
 	for(i=0;i<temp;i++);
 }
 
-//ÑÓÊ±nms
-//nms:ÒªÑÓÊ±µÄmsÊý
+//å»¶æ—¶nms
+//nms:è¦å»¶æ—¶çš„msæ•°
 void delay_ms(u16 nms)
 {
 	u32 i;
@@ -23,7 +23,7 @@ void delay_ms(u16 nms)
 void delay_init(void)
 {
 	HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
-	/* Configure the SysTick to have interrupt in 1ms time basis*/
+	/* é…ç½® SysTickï¼Œæ¯ 1 ms è§¦å‘ä¸€æ¬¡ä¸­æ–­ã€‚ */
 	HAL_SYSTICK_Config(SystemCoreClock / (1000U / uwTickFreq));
 }
 
@@ -41,7 +41,7 @@ void delay_us(u32 nus)
 		tnow=SysTick->VAL;	
 		if(tnow!=told)
 		{	    
-			if(tnow<told)tcnt+=told-tnow;//ÕâÀï×¢ÒâÒ»ÏÂSYSTICKÊÇÒ»¸öµÝ¼õµÄ¼ÆÊýÆ÷¾Í¿ÉÒÔÁË.	
+			if(tnow<told)tcnt+=told-tnow;//è¿™é‡Œæ³¨æ„ä¸€ä¸‹SYSTICKæ˜¯ä¸€ä¸ªé€’å‡çš„è®¡æ•°å™¨å°±å¯ä»¥äº†.	
 			else tcnt+=reload-tnow+told;	    
 			told=tnow;
 			if(tcnt>=ticks)break;			

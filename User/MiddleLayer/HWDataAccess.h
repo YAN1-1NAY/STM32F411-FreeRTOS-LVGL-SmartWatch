@@ -6,9 +6,7 @@ extern "C" {
 #endif
 	
 
-/***************************
- *  Hardware Define
- ***************************/
+/* 硬件配置 */
 #define HW_USE_HARDWARE 1
 
 #if HW_USE_HARDWARE
@@ -25,9 +23,7 @@ extern "C" {
 
 	
 	
-/***************************
- *  Includes
- ***************************/
+/* 头文件 */
 
 #include "stdint.h"
 #include <stdbool.h>
@@ -66,41 +62,27 @@ extern "C" {
   #include "inv_mpu_dmp_motion_driver.h"
 #endif
 
-/***************************
- *  TypeDefs
- ***************************/
- /**
-  * @brief  HW RTC DateTime structure definition
-  */
+/* 类型定义 */
+ /* RTC 日期和时间结构体。 */
 typedef struct
 {
-    uint8_t WeekDay;    /*!< Specifies the RTC Date WeekDay.
-                            This parameter can be a value of @ref RTC_WeekDay_Definitions */
+    uint8_t WeekDay;    /*!< RTC 星期，取值参见 @ref RTC_WeekDay_Definitions */
 
-    uint8_t Month;      /*!< Specifies the RTC Date Month (in BCD format).
-                            This parameter can be a value of @ref RTC_Month_Date_Definitions */
+    uint8_t Month;      /*!< RTC 月份（BCD 格式），取值参见 @ref RTC_Month_Date_Definitions */
 
-    uint8_t Date;       /*!< Specifies the RTC Date.
-                            This parameter must be a number between Min_Data = 1 and Max_Data = 31 */
+    uint8_t Date;       /*!< RTC 日期，范围 1～31。 */
 
-    uint8_t Year;       /*!< Specifies the RTC Date Year.
-                            This parameter must be a number between Min_Data = 0 and Max_Data = 99 */
+    uint8_t Year;       /*!< RTC 年份，范围 0～99。 */
 
-    uint8_t Hours;      /*!< Specifies the RTC Time Hour.
-                            This parameter must be a number between Min_Data = 0 and Max_Data = 12 if the RTC_HourFormat_12 is selected
-                            This parameter must be a number between Min_Data = 0 and Max_Data = 23 if the RTC_HourFormat_24 is selected */
+    uint8_t Hours;      /*!< RTC 小时，12 小时制取值为 0～12，24 小时制取值为 0～23。 */
 
-    uint8_t Minutes;    /*!< Specifies the RTC Time Minutes.
-                            This parameter must be a number between Min_Data = 0 and Max_Data = 59 */
+    uint8_t Minutes;    /*!< RTC 分钟，范围 0～59。 */
 
-    uint8_t Seconds;    /*!< Specifies the RTC Time Seconds.
-                            This parameter must be a number between Min_Data = 0 and Max_Data = 59 */
+    uint8_t Seconds;    /*!< RTC 秒钟，范围 0～59。 */
 
 } HW_DateTimeTypeDef;
 
-/**
-  * @brief  HW RTC Interface definition
-  */
+/* RTC 接口定义。 */
 typedef struct
 {
     void (*GetTimeDate)(HW_DateTimeTypeDef *nowdatetime);
@@ -110,9 +92,7 @@ typedef struct
 } HW_RTC_InterfaceTypeDef;
 
 
-/**
-  * @brief  HW Power Interface definition
-  */
+/* 电源接口定义。 */
 typedef struct
 {
     uint8_t power_remain;
@@ -122,17 +102,13 @@ typedef struct
     uint8_t (*BatCalculate)(void);
 } HW_Power_InterfaceTypeDef;
 
-/**
-  * @brief  HW LCD Interface definition
-  */
+/* LCD 接口定义。 */
 typedef struct
 {
     void (*SetLight)(uint8_t dc);
 } HW_LCD_InterfaceTypeDef;
 
-/**
-  * @brief  HW AHT21 Interface definition
-  */
+/* AHT21 温湿度传感器接口定义。 */
 typedef struct
 {
   uint8_t ConnectionError;
@@ -142,9 +118,7 @@ typedef struct
   void (*GetHumiTemp)(float *humi, float *temp);
 } HW_AHT21_InterfaceTypeDef;
 
-/**
-  * @brief  HW SPL06-001 Barometer Interface definition
-  */
+/* SPL06-001 气压计接口定义。 */
 typedef struct
 {
   uint8_t ConnectionError;
@@ -154,9 +128,7 @@ typedef struct
 } HW_Barometer_InterfaceTypeDef;
 
 
-/**
-  * @brief  HW LSM_303 E-compass Interface definition
-  */
+/* LSM303 电子罗盘接口定义。 */
 typedef struct
 {
   uint8_t ConnectionError;
@@ -166,9 +138,7 @@ typedef struct
 
 } HW_Ecompass_InterfaceTypeDef;
 
-/**
-  * @brief  HW EM7028 heart rate meter Interface definition
-  */
+/* EM7028 心率传感器接口定义。 */
 typedef struct
 {
   uint8_t ConnectionError;
@@ -179,15 +149,11 @@ typedef struct
 
 } HW_HRmeter_InterfaceTypeDef;
 
-/**
-  * @brief  HW IMU wrist state defines
-  */
+/* IMU 抬腕状态定义。 */
 #define WRIST_UP 1
 #define WRIST_DOWN 0
 
-/**
-  * @brief  HW IMU Interface definition
-  */
+/* IMU 接口定义。 */
 typedef struct
 {
     uint8_t ConnectionError;
@@ -203,9 +169,7 @@ typedef struct
 } HW_IMU_InterfaceTypeDef;
 
 //------------------------------------------------------------
-/**
-  * @brief  Hardware Interface structure definition
-  */
+/* 硬件接口结构体定义。 */
 typedef struct
 {
     HW_RTC_InterfaceTypeDef RealTimeClock;
@@ -219,9 +183,7 @@ typedef struct
 } HW_InterfaceTypeDef;
 
 
-/***************************
- *  External Variables
- ***************************/
+/* 外部变量 */
 extern HW_InterfaceTypeDef HWInterface;
  
 	#ifdef __cplusplus

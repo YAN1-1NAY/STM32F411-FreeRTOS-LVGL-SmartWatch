@@ -23,13 +23,13 @@ uint8_t AHT_Read_Status(void)
 	return Byte_first;
 }
 
-//check cal enable bit
+// 检查校准使能位
 uint8_t AHT_Read_Cal_Enable(void)
 {
-	uint8_t val = 0; //ret = 0
+	uint8_t val = 0; // 返回值为 0
 	val = AHT_Read_Status();
 	
-	if( (val & 0x68) == 0x08 ) //check NOR mode 
+	if( (val & 0x68) == 0x08 ) // 检查正常工作模式
 	{
 		return 1;
 	}

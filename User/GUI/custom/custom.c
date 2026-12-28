@@ -8,32 +8,20 @@
 */
 
 
-/*********************
- *      INCLUDES
- *********************/
+/* 头文件 */
 #include <stdio.h>
 #include "lvgl.h"
 #include "custom.h"
 
-/*********************
- *      DEFINES
- *********************/
+/* 宏定义 */
 
-/**********************
- *      TYPEDEFS
- **********************/
+/* 类型定义 */
 
-/**********************
- *  STATIC PROTOTYPES
- **********************/
+/* 静态函数声明 */
 
-/**********************
- *  STATIC VARIABLES
- **********************/
+/* 静态变量 */
 
-/**
- * Create a demo application
- */
+/* 创建示例应用。 */
  
 const uint8_t ui_LTimeOptions[6] = {10,15,20,30,45,60};
 const uint8_t ui_OTimeOptions[6] = {15,20,25,35,50,65};
@@ -42,11 +30,11 @@ uint8_t ui_OffTimeVale = 15;
 uint8_t ui_LightTimeSelected = 0;
 uint8_t ui_OffTimeSelected = 0;
 
-//Home����
+// 主页界面
 uint8_t ui_LightSliderValue = 50;
 
 void custom_init(lv_ui *ui)
 {
-    /* Add your codes here */
+    /* 在此添加自定义代码 */
 }
 

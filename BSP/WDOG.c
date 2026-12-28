@@ -1,10 +1,10 @@
 #include "WDOG.h"
 #include "main.h"
 
-//WDOG_EN
+// 看门狗使能
 #define WDOG_EN_PORT	GPIOB
 #define WDOG_EN_PIN		GPIO_PIN_1
-//WDI
+// 看门狗输入
 #define WDI_PORT	GPIOB
 #define WDI_PIN		GPIO_PIN_2
 
@@ -12,7 +12,7 @@ void WDOG_Port_Init(void)
 {
   GPIO_InitTypeDef GPIO_InitStructure = {0};
 
-  /* GPIO Ports Clock Enable */
+  /* 使能 GPIO 端口时钟 */
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   GPIO_InitStructure.Pin = WDOG_EN_PIN;

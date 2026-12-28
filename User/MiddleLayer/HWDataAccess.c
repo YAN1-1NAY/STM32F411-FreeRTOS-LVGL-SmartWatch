@@ -1,17 +1,9 @@
 #include "HWDataAccess.h"
 
 
-/***************************
- *  RTC Fucntions
- ***************************/
+/* RTC 相关函数 */
 /**************************************************************************/
-/*!
-    @brief  to calculate the weekday
-
-    @param  nowdatetime to storge the data&time
-
-	@return None
-*/
+/* 根据日期计算星期。 */
 /**************************************************************************/
 uint8_t HW_weekday_calculate(uint8_t setyear, uint8_t setmonth, uint8_t setday, uint8_t century)
 {
@@ -27,13 +19,7 @@ uint8_t HW_weekday_calculate(uint8_t setyear, uint8_t setmonth, uint8_t setday, 
 }
 
 /**************************************************************************/
-/*!
-    @brief  to get the real time clock from the hardware
-
-    @param  nowdatetime to storge the data&time
-
-	@return None
-*/
+/* 从硬件 RTC 读取日期和时间，写入 nowdatetime。 */
 /**************************************************************************/
 void HW_RTC_Get_TimeDate(HW_DateTimeTypeDef * nowdatetime)
 {
@@ -65,13 +51,7 @@ void HW_RTC_Get_TimeDate(HW_DateTimeTypeDef * nowdatetime)
 }
 	
 /**************************************************************************/
-/*!
-    @brief  to set the RTC Date to hardware
-
-    @param  nowdatetime to storge the data&time
-
-	@return None
-*/
+/* 将年、月、日写入硬件 RTC。 */
 /**************************************************************************/
 void HW_RTC_Set_Date(uint8_t year, uint8_t month, uint8_t date)
 {
@@ -81,13 +61,7 @@ void HW_RTC_Set_Date(uint8_t year, uint8_t month, uint8_t date)
 }
 
 /**************************************************************************/
-/*!
-    @brief  to set the RTC Date to hardware
-
-    @param  nowdatetime to storge the data&time
-
-	@return None
-*/
+/* 将时、分、秒写入硬件 RTC。 */
 /**************************************************************************/
 void HW_RTC_Set_Time(uint8_t hours, uint8_t minutes, uint8_t seconds)
 {
@@ -98,17 +72,9 @@ void HW_RTC_Set_Time(uint8_t hours, uint8_t minutes, uint8_t seconds)
 
 
 
-/***************************
- *  Power Fucntions
- ***************************/
+/* 电源控制函数 */
 /**************************************************************************/
-/*!
-    @brief initialize the power
-
-    @param	NULL
-
-	@return NULL
-*/
+/* 初始化电源。 */
 /**************************************************************************/
 void HW_Power_Init(void)
 {
@@ -118,13 +84,7 @@ void HW_Power_Init(void)
 }
 
 /**************************************************************************/
-/*!
-    @brief shutdown the power
-
-    @param	NULL
-
-	@return NULL
-*/
+/* 关闭电源。 */
 /**************************************************************************/
 void HW_Power_Shutdown(void)
 {
@@ -134,13 +94,7 @@ void HW_Power_Shutdown(void)
 }
 
 /**************************************************************************/
-/*!
-    @brief	calculate the battery power remain
-
-    @param	NULL
-
-	@return bat power remain
-*/
+/* 计算并返回电池剩余电量。 */
 /**************************************************************************/
 uint8_t HW_Power_BatCalculate(void)
 {
@@ -150,18 +104,10 @@ uint8_t HW_Power_BatCalculate(void)
 		return 0;
 }
 
-/***************************
- *  LCD Fucntions
- ***************************/
+/* LCD 控制函数 */
 
 /**************************************************************************/
-/*!
-    @brief set the lcd light
-
-    @param	dc the LCD light
-
-	@return NULL
-*/
+/* 设置 LCD 背光亮度，dc 为亮度值。 */
 /**************************************************************************/
 void HW_LCD_Set_Light(uint8_t dc)
 {
@@ -172,18 +118,10 @@ void HW_LCD_Set_Light(uint8_t dc)
 
 
 
-/***************************
- *  temprature & humidity Fucntions
- ***************************/
+/* 温湿度测量函数 */
 
 /**************************************************************************/
-/*!
-    @brief  initialize the AHT21 - temprature & humidity sensor
-
-    @param	NULL
-
-	@return 0 if successful
-*/
+/* 初始化 AHT21 温湿度传感器，成功返回 0。 */
 /**************************************************************************/
 uint8_t HW_AHT21_Init(void)
 {
@@ -194,14 +132,7 @@ uint8_t HW_AHT21_Init(void)
 }
 
 /**************************************************************************/
-/*!
-    @brief  get the temperature and humidity data for the aht21 sensor
-
-    @param	humi humidity
-	@param	temp temperature
-
-	@return NULL
-*/
+/* 读取 AHT21 温湿度，分别写入 humi 和 temp。 */
 /**************************************************************************/
 void HW_AHT21_Get_Humi_Temp(float *humi, float *temp)
 {
@@ -211,18 +142,10 @@ void HW_AHT21_Get_Humi_Temp(float *humi, float *temp)
 	#endif
 }
 
-/***************************
- *  Barometer Fucntions - SPL06-001
- ***************************/
+/* SPL06-001 气压计函数 */
 
 /**************************************************************************/
-/*!
-    @brief  initialize the SPL06-001 Barometer sensor
-
-    @param	NULL
-
-	@return 0 if successful
-*/
+/* 初始化 SPL06-001 气压计，成功返回 0。 */
 /**************************************************************************/
 uint8_t HW_Barometer_Init(void)
 {
@@ -233,18 +156,10 @@ uint8_t HW_Barometer_Init(void)
 	return -1;
 }
 
-/***************************
- *  E-compass Fucntions - LSM303
- ***************************/
+/* LSM303 电子罗盘函数 */
 
 /**************************************************************************/
-/*!
-    @brief  initialize the lsm303 E-compass sensor
-
-    @param	NULL
-
-	@return 0 if successful
-*/
+/* 初始化 LSM303 电子罗盘，成功返回 0。 */
 /**************************************************************************/
 uint8_t HW_Ecompass_Init(void)
 {
@@ -256,13 +171,7 @@ uint8_t HW_Ecompass_Init(void)
 }
 
 /**************************************************************************/
-/*!
-    @brief  SET the lsm303 E-compass sensor to sleep mode
-
-    @param	NULL
-
-	@return NULL
-*/
+/* 将 LSM303 电子罗盘设为休眠模式。 */
 /**************************************************************************/
 void HW_Ecompass_Sleep(void)
 {
@@ -271,18 +180,10 @@ void HW_Ecompass_Sleep(void)
 	#endif
 }
 
-/***************************
- *  heart rate meter Fucntions - em7028
- ***************************/
+/* EM7028 心率传感器函数 */
 
 /**************************************************************************/
-/*!
-    @brief  initialize the EM7028 heart rate sensor
-
-    @param	NULL
-
-	@return 0 if successful
-*/
+/* 初始化 EM7028 心率传感器，成功返回 0。 */
 /**************************************************************************/
 uint8_t HW_HRmeter_Init(void)
 {
@@ -295,13 +196,7 @@ uint8_t HW_HRmeter_Init(void)
 }
 
 /**************************************************************************/
-/*!
-    @brief  SET the EM7028 HR sensor to sleep mode
-
-    @param	NULL
-
-	@return NULL
-*/
+/* 将 EM7028 心率传感器设为休眠模式。 */
 /**************************************************************************/
 void HW_HRmeter_Sleep(void)
 {
@@ -310,18 +205,10 @@ void HW_HRmeter_Sleep(void)
 	#endif
 }
 
-/***************************
- *  IMU Fucntions
- ***************************/
+/* IMU 相关函数 */
 
 /**************************************************************************/
-/*!
-    @brief  initialize the MPU6050
-
-    @param	NULL
-
-	@return 0 if successful
-*/
+/* 初始化 MPU6050，成功返回 0。 */
 /**************************************************************************/
 uint8_t HW_MPU_Init(void)
 {
@@ -333,13 +220,7 @@ uint8_t HW_MPU_Init(void)
 
 
 /**************************************************************************/
-/*!
-    @brief  set the MPU Wrist wake up to enabled
-
-    @param	NULL
-
-	@return NULL
-*/
+/* 启用 MPU6050 抬腕唤醒。 */
 /**************************************************************************/
 void HW_MPU_Wrist_Enable(void)
 {
@@ -350,13 +231,7 @@ void HW_MPU_Wrist_Enable(void)
 
 
 /**************************************************************************/
-/*!
-    @brief  set the MPU Wrist wake up to disabled
-
-    @param	NULL
-
-	@return NULL
-*/
+/* 禁用 MPU6050 抬腕唤醒。 */
 /**************************************************************************/
 void HW_MPU_Wrist_Disable(void)
 {
@@ -367,13 +242,7 @@ void HW_MPU_Wrist_Disable(void)
 
 
 /**************************************************************************/
-/*!
-    @brief  get the MPU steps
-
-    @param	NULL
-
-	@return the steps
-*/
+/* 读取 MPU 步数。 */
 /**************************************************************************/
 uint16_t HW_MPU_Get_Steps(void)
 {
@@ -387,13 +256,7 @@ uint16_t HW_MPU_Get_Steps(void)
 }
 
 /**************************************************************************/
-/*!
-    @brief	set the MPU steps
-
-    @param	NULL
-
-	@return 0 if successful
-*/
+/* 设置 MPU 步数，成功返回 0。 */
 /**************************************************************************/
 int HW_MPU_Set_Steps(unsigned long count)
 {
@@ -405,9 +268,7 @@ int HW_MPU_Set_Steps(unsigned long count)
 }
 
 //------------------------------------------------------------------
-/***************************
- *  External Variables
- ***************************/
+/* 外部变量 */
 HW_InterfaceTypeDef HWInterface = {
     .RealTimeClock = {
         .GetTimeDate = HW_RTC_Get_TimeDate,

@@ -5,20 +5,20 @@
 #include "MyI2C.h"
 #include "delay.h"
 
-/* CST816 dev pin defination */
+/* CST816 引脚定义 */
 #define TOUCH_RST_PIN GPIO_PIN_15
 #define TOUCH_INT_PIN GPIO_PIN_1
 #define TOUCH_RST_PORT GPIOA
 #define TOUCH_INT_PORT GPIOB
 
-/* functions define */
+/* 函数声明 */
 #define TOUCH_RST_0 HAL_GPIO_WritePin(TOUCH_RST_PORT, TOUCH_RST_PIN, GPIO_PIN_RESET)
 #define TOUCH_RST_1 HAL_GPIO_WritePin(TOUCH_RST_PORT, TOUCH_RST_PIN, GPIO_PIN_SET)
 
-/* �豸��ַ */
+/* 设备地址 */
 #define Device_Addr 	0x15
 
-/* �������Ĵ��� */
+/* 触摸屏寄存器 */
 #define GestureID 			0x01
 #define FingerNum 			0x02
 #define XposH 				0x03
@@ -43,62 +43,62 @@
 #define IOCtl 				0xFD
 #define DisAutoSleep 		0xFE
 
-/* ����������ṹ�� */
+/* 触摸屏坐标结构体 */
 typedef struct
 {
 	unsigned int X_Pos;
 	unsigned int Y_Pos;
 } CST816_Info;
 
-/* ����IDʶ��ѡ�� */
+/* 手势ID识别选项 */
 typedef enum
 {
-	NOGESTURE = 	0x00,	//������
-	DOWNGLIDE = 	0x01,	//�»�
-	UPGLIDE = 		0x02,	//�ϻ�
-	LEFTGLIDE = 	0x03,	//��
-	RIGHTGLIDE = 	0x04,	//�һ�
-	CLICK = 		0x05,	//����
-	DOUBLECLICK = 	0x0B,	//˫��
-	LONGPRESS = 	0x0C,	//����
+	NOGESTURE = 	0x00,	//无手势
+	DOWNGLIDE = 	0x01,	//下滑
+	UPGLIDE = 		0x02,	//上滑
+	LEFTGLIDE = 	0x03,	//左滑
+	RIGHTGLIDE = 	0x04,	//右滑
+	CLICK = 		0x05,	//单击
+	DOUBLECLICK = 	0x0B,	//双击
+	LONGPRESS = 	0x0C,	//长按
 } GestureID_TypeDef;
 
-/* ������������ѡ�� */
+/* 连续动作配置选项 */
 typedef enum
 {
-	M_DISABLE = 	0x00,	//�ر���������
-	EnConLR = 		0x01,	//����ˮƽ������������
-	EnConUD = 		0x02,	//���ô�ֱ������������
-	EnDClick = 		0x03,	//����˫��ʶ��
-	M_ALLENABLE = 	0x07,  	//����ȫ����������
+	M_DISABLE = 	0x00,	//关闭连续动作
+	EnConLR = 		0x01,	//启用水平方向连续动作
+	EnConUD = 		0x02,	//启用垂直方向连续动作
+	EnDClick = 		0x03,	//启用双击识别
+	M_ALLENABLE = 	0x07,  	//启用全部连续动作
 } MotionMask_TypeDef;
 
-/* �жϵ����巢�䷽ʽѡ�� */
+/* 中断低脉冲发射方式选项 */
 typedef enum
 {
-	OnceWLP = 		0x00,	//Ĭ���ж�ģʽ,ÿ�������¼�����һ�ε������ж�
-	EnMotion = 		0x10,	//�˶�����ж�,�������滬��/��ק����
-	EnChange = 		0x20,	//״̬�仯�ж�,��ⴥ��״̬�仯������/̧��
-	EnTouch = 		0x40,	//������Ӧ�ж�,�ṩ�������ȵĳ�ʼ�Ӵ���Ӧ
-	EnTest = 		0x80,	//����ģʽ�ж�,ͨ�����ɲ����źŶ�����ʵ�ж�
+	OnceWLP = 		0x00,	//默认中断模式,每个触摸事件触发一次低脉冲中断
+	EnMotion = 		0x10,	//运动检测中断,连续报告滑动/拖拽手势
+	EnChange = 		0x20,	//状态变化中断,检测触摸状态变化（按下/抬起）
+	EnTouch = 		0x40,	//触摸感应中断,提供高灵敏度的初始接触响应
+	EnTest = 		0x80,	//测试模式中断,通常生成测试信号而非真实中断
 } IrqCtl_TypeDef;
 
 
-/* ��������ʼ����غ��� */
+/* 触摸屏初始化相关函数 */
 void CST816_GPIO_Init(void);
 void CST816_RESET(void);
 void CST816_Init(void);
 
-/* �������������� */
+/* 触摸屏操作函数 */
 void CST816_Get_XY_AXIS(void);
 uint8_t CST816_Get_ChipID(void);
 uint8_t CST816_Get_FingerNum(void);
 
-/* ��������д���� */
+/* 触摸屏读写函数 */
 void CST816_IIC_WriteREG(uint8_t addr, uint8_t dat);
 uint8_t CST816_IIC_ReadREG(unsigned char addr);
 
-/* �������йز������ú��� */
+/* 触摸屏有关参数配置函数 */
 void CST816_Config_MotionMask(uint8_t mode);
 void CST816_Config_AutoSleepTime(uint8_t time);
 void CST816_Config_MotionSlAngle(uint8_t x_right_y_up_angle);

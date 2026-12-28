@@ -3,10 +3,10 @@
 
 #include "gui_guider.h"
 
-//Ò³ÃæÕ»Éî¶È
+//é¡µé¢æ ˆæ·±åº¦
 #define MAX_DEPTH 6
 
-//Ò³Ãæ½á¹¹Ìå
+//é¡µé¢ç»“æ„ä½“
 typedef struct{
 	const char * name;
 	void (*init)(lv_ui *ui);
@@ -14,8 +14,8 @@ typedef struct{
 	lv_obj_t **page_obj;
 }Page_t;
 
-//Ò³ÃæÕ»½á¹¹Ìå
-//TopÖ¸ÕëÖ¸ÏòÏÂÒ»¸ö¿ÕÏĞµÄÎ»ÖÃ
+//é¡µé¢æ ˆç»“æ„ä½“
+//TopæŒ‡é’ˆæŒ‡å‘ä¸‹ä¸€ä¸ªç©ºé—²çš„ä½ç½®
 typedef struct{
 	Page_t* page[MAX_DEPTH];
 	uint8_t top;
@@ -29,7 +29,7 @@ void Page_Back_Bottom(lv_ui *ui);
 void Page_Load(lv_ui *ui,Page_t *newPage);
 void Pages_init(lv_ui *ui);
 
-/**************ÆÁÄ»¹ÜÀí**************/
+/**************å±å¹•ç®¡ç†**************/
 extern Page_t Page_Home;	
 extern Page_t Page_PowerOff;
 

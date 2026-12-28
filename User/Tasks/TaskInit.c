@@ -1,28 +1,28 @@
-//system
+// ç³»ç»Ÿ
 #include "TaskInit.h"
 #include "stdio.h"
 #include "WDOG.h"
 
-//LVGL
+// LVGL å›¾å½¢åº“
 #include "lvgl.h"
 #include "gui_guider.h"
 #include "events_init.h"
 #include "custom.h"
 
-//Tasks
+// ä»»åŠ¡
 #include "HardwareInitTask.h"
 #include "KeyTask.h"
 #include "ScrRenewTask.h"
 #include "SensorUpdateTask.h"
 #include "RunMode.h"
 
-lv_ui guider_ui;  //gui_guider.hÖĞ¶¨Òå
+lv_ui guider_ui;  //gui_guider.hä¸­å®šä¹‰
 
 osTimerId_t IdleTimerHandle;
 
 
 //------------------------------------------------------------------------
-//Hardware Initalization
+// ç¡¬ä»¶åˆå§‹åŒ–ä»»åŠ¡
 osThreadId_t HardwareInitTaskHandle;
 const osThreadAttr_t HardwareInitTask_attributes =
 {
@@ -31,7 +31,7 @@ const osThreadAttr_t HardwareInitTask_attributes =
 	.priority = (osPriority_t) osPriorityHigh3,
 };
 
-//LVGL Handler Task
+// LVGL å¤„ç†ä»»åŠ¡
 osThreadId_t LvHandlerTaskHandler;
 const osThreadAttr_t LvHandlerTask_attributes = 
 {
@@ -40,7 +40,7 @@ const osThreadAttr_t LvHandlerTask_attributes =
 	.priority = (osPriority_t) osPriorityLow,
 };
 
-//WDOG Feed Task
+// çœ‹é—¨ç‹—å–‚ç‹—ä»»åŠ¡
 osThreadId_t WDOGFeedTaskHandle;
 const osThreadAttr_t WDOGFeedTask_attributes = 
 {
@@ -49,7 +49,7 @@ const osThreadAttr_t WDOGFeedTask_attributes =
 	.priority = (osPriority_t)osPriorityHigh2,
 };
 
-//Key Task
+// æŒ‰é”®æ£€æµ‹ä»»åŠ¡
 osThreadId_t KeyTaskHandle;
 const osThreadAttr_t KeyTask_attributes = {
   .name = "KeyTask",
@@ -57,7 +57,7 @@ const osThreadAttr_t KeyTask_attributes = {
   .priority = (osPriority_t) osPriorityNormal,
 };
 
-//ScrRenew Task
+// å±å¹•åˆ·æ–°ä»»åŠ¡
 osThreadId_t ScrRenewTaskHandle;
 const osThreadAttr_t ScrRenewTask_attributes = {
   .name = "ScrRenewTask",
@@ -65,7 +65,7 @@ const osThreadAttr_t ScrRenewTask_attributes = {
   .priority = (osPriority_t) osPriorityLow1,
 };
 
-//SensorDataRenew task
+// ä¼ æ„Ÿå™¨æ•°æ®æ›´æ–°ä»»åŠ¡
 osThreadId_t SensorDataTaskHandle;
 const osThreadAttr_t SensorDataTask_attributes = {
   .name = "SensorDataTask",
@@ -73,7 +73,7 @@ const osThreadAttr_t SensorDataTask_attributes = {
   .priority = (osPriority_t) osPriorityLow1,
 };
 
-//HRDataRenew task
+// å¿ƒç‡æ•°æ®æ›´æ–°ä»»åŠ¡
 osThreadId_t HRDataTaskHandle;
 const osThreadAttr_t HRDataTask_attributes = {
   .name = "HRDataTask",
@@ -81,7 +81,7 @@ const osThreadAttr_t HRDataTask_attributes = {
   .priority = (osPriority_t) osPriorityLow1,
 };
 
-//MPUCheckTask
+// MPU çŠ¶æ€æ£€æµ‹ä»»åŠ¡
 osThreadId_t MPUCheckTaskHandle;
 const osThreadAttr_t MPUCheckTask_attributes = {
   .name = "MPUCheckTask",
@@ -89,7 +89,7 @@ const osThreadAttr_t MPUCheckTask_attributes = {
   .priority = (osPriority_t) osPriorityLow2,
 };
 
-//Idle Enter Task
+// è¿›å…¥ç©ºé—²çŠ¶æ€ä»»åŠ¡
 osThreadId_t IdleEnterTaskHandle;
 const osThreadAttr_t IdleEnterTask_attributes = {
   .name = "IdleEnterTask",
@@ -97,7 +97,7 @@ const osThreadAttr_t IdleEnterTask_attributes = {
   .priority = (osPriority_t) osPriorityHigh,
 };
 
-//Stop Enter Task
+// è¿›å…¥ STOP æ¨¡å¼ä»»åŠ¡
 osThreadId_t StopEnterTaskHandle;
 const osThreadAttr_t StopEnterTask_attributes = {
   .name = "StopEnterTask",
@@ -106,31 +106,31 @@ const osThreadAttr_t StopEnterTask_attributes = {
 };
 
 //------------------------------------------------------------------------
-osSemaphoreId_t ui_sempr;  // ĞÅºÅÁ¿ID
+osSemaphoreId_t ui_sempr;  // ä¿¡å·é‡ID
 const osSemaphoreAttr_t ui_sempr_attributes = 
 {
-    .name = "ui_sempr",     // ĞÅºÅÁ¿Ãû³Æ£¨¿ÉÑ¡£©
-    .attr_bits = 0,         // ÊôĞÔÎ»£¨Í¨³£Îª0£©
-    .cb_mem = NULL,         // ÎŞ×Ô¶¨Òå¿ØÖÆ¿éÄÚ´æ
-    .cb_size = 0            // ×Ô¶¯·ÖÅä¿ØÖÆ¿é
+    .name = "ui_sempr",     // ä¿¡å·é‡åç§°ï¼ˆå¯é€‰ï¼‰
+    .attr_bits = 0,         // å±æ€§ä½ï¼ˆé€šå¸¸ä¸º0ï¼‰
+    .cb_mem = NULL,         // æ— è‡ªå®šä¹‰æ§åˆ¶å—å†…å­˜
+    .cb_size = 0            // è‡ªåŠ¨åˆ†é…æ§åˆ¶å—
 };
 
 //------------------------------------------------------------------------
 
-//------------------------------------Message Queues--------------------------------
-//´«µİ°´¼üµÄ¼üÖµ
+//------------------------------------æ¶ˆæ¯é˜Ÿåˆ—--------------------------------
+//ä¼ é€’æŒ‰é”®çš„é”®å€¼
 osMessageQueueId_t Key_MessageQueue;
-//ÔİÊ±ÎŞÓÃ£¬ĞÅºÅÁ¿ÓÃ·¨£¬ÏÔÊ¾ÊÇ·ñĞèÒª¸üĞÂHome
+//æš‚æ—¶æ— ç”¨ï¼Œä¿¡å·é‡ç”¨æ³•ï¼Œæ˜¾ç¤ºæ˜¯å¦éœ€è¦æ›´æ–°Home
 osMessageQueueId_t HomeUpdata_MessageQueue;
-//ÊÇ·ñĞèÒª´æ´¢
+//æ˜¯å¦éœ€è¦å­˜å‚¨
 osMessageQueueId_t DataSave_MessageQueue;
 
 
-//ĞÅºÅÁ¿ÓÃ·¨£¬±êÖ¾ÆÁÄ»¿ÕÏĞ£¬ĞèÒª±ä°µ
+//ä¿¡å·é‡ç”¨æ³•ï¼Œæ ‡å¿—å±å¹•ç©ºé—²ï¼Œéœ€è¦å˜æš—
 osMessageQueueId_t Idle_MessageQueue;
-//ĞÅºÅÁ¿ÓÃ·¨£¬±êÖ¾ÆÁÄ»²»¿ÕÏĞ£¬ĞèÒª°´ÕÕÓÃ»§Éè¶¨ÁÁ¶È
+//ä¿¡å·é‡ç”¨æ³•ï¼Œæ ‡å¿—å±å¹•ä¸ç©ºé—²ï¼Œéœ€è¦æŒ‰ç…§ç”¨æˆ·è®¾å®šäº®åº¦
 osMessageQueueId_t IdleBreak_MessageQueue;
-//ĞÅºÅÁ¿ÓÃ·¨£¬±êÖ¾ĞèÒª½øÈëË¯Ãß×´Ì¬
+//ä¿¡å·é‡ç”¨æ³•ï¼Œæ ‡å¿—éœ€è¦è¿›å…¥ç¡çœ çŠ¶æ€
 osMessageQueueId_t Stop_MessageQueue;
 
 
@@ -138,23 +138,19 @@ void LvHandlerTask(void *argument);
 void WDOGFeedTask(void *argument);
 
 //------------------------------------------------------------------------
-/**
-  * @brief  FreeRTOS initialization
-  * @param  None
-  * @retval None
-  */
+/* åˆå§‹åŒ– FreeRTOSã€‚ */
 void User_Tasks_Init(void)
 {
 	
-	/*********************************** Ìí¼Ó¶¨Ê±Æ÷ ***********************************/
+	/*********************************** æ·»åŠ å®šæ—¶å™¨ ***********************************/
 	
 	IdleTimerHandle = osTimerNew(IdleTimerCallback,osTimerPeriodic,NULL,NULL);
-	osTimerStart(IdleTimerHandle,100); //¿ªÆô100msµÄ¼ÆÊ±
+	osTimerStart(IdleTimerHandle,100); //å¼€å¯100msçš„è®¡æ—¶
 	
 	
 	
 	
-	/*********************************** Ìí¼ÓÏûÏ¢¶ÓÁĞ ***********************************/
+	/*********************************** æ·»åŠ æ¶ˆæ¯é˜Ÿåˆ— ***********************************/
 	
 	Key_MessageQueue = osMessageQueueNew(1,1,NULL);
 	HomeUpdata_MessageQueue = osMessageQueueNew(1,1,NULL);
@@ -166,51 +162,47 @@ void User_Tasks_Init(void)
 	
 	
 	
-	/*********************************** Ìí¼ÓĞÅºÅÁ¿ ***********************************/
+	/*********************************** æ·»åŠ ä¿¡å·é‡ ***********************************/
 	
 	ui_sempr = osSemaphoreNew(1,0,&ui_sempr_attributes);
 	
 	
 	
-	/*********************************** Ìí¼ÓÏß³Ì ***********************************/
+	/*********************************** æ·»åŠ çº¿ç¨‹ ***********************************/
 	
-	//Ó²¼ş³õÊ¼»¯£¬ÓÃÍê×ÔÉ¾
+	//ç¡¬ä»¶åˆå§‹åŒ–ï¼Œç”¨å®Œè‡ªåˆ 
 	HardwareInitTaskHandle = osThreadNew(HardwareInitTask,NULL,&HardwareInitTask_attributes);
-	//LVGLÖ÷º¯Êıui()µÄÈë¿Ú
+	//LVGLä¸»å‡½æ•°ui()çš„å…¥å£
 	LvHandlerTaskHandler = osThreadNew(LvHandlerTask,NULL,&LvHandlerTask_attributes);
-	//¶¨ÆÚÎ¹¹·º¯ÊıÈë¿Ú
+	//å®šæœŸå–‚ç‹—å‡½æ•°å…¥å£
 	WDOGFeedTaskHandle = osThreadNew(WDOGFeedTask,NULL,&WDOGFeedTask_attributes);
 	
-	//°´¼üÕì²âÈÎÎñ
+	//æŒ‰é”®ä¾¦æµ‹ä»»åŠ¡
 	KeyTaskHandle = osThreadNew(KeyTask,NULL,&KeyTask_attributes);
-	//ÆÁÄ»¸üĞÂÈÎÎñ
+	//å±å¹•æ›´æ–°ä»»åŠ¡
 	ScrRenewTaskHandle = osThreadNew(ScrRenewTask,NULL,&ScrRenewTask_attributes);
-	//´«¸ĞÆ÷Êı¾İ¸üĞÂÈÎÎñ
+	//ä¼ æ„Ÿå™¨æ•°æ®æ›´æ–°ä»»åŠ¡
 	SensorDataTaskHandle = osThreadNew(SensorDataUpdateTask,NULL,&SensorDataTask_attributes);
-	//ĞÄÂÊ²âÁ¿¸üĞÂÈÎÎñ
+	//å¿ƒç‡æµ‹é‡æ›´æ–°ä»»åŠ¡
 	HRDataTaskHandle = osThreadNew(HRDataUpdateTask,NULL,&HRDataTask_attributes);
-	//MPU6050¸üĞÂÈÎÎñ
+	//MPU6050æ›´æ–°ä»»åŠ¡
 	MPUCheckTaskHandle = osThreadNew(MPUCheckTask,NULL,&MPUCheckTask_attributes);
 	
-	//¿ÕÏĞÏ¨ÆÁ¿ØÖÆÏß³Ì
+	//ç©ºé—²ç†„å±æ§åˆ¶çº¿ç¨‹
 	IdleEnterTaskHandle = osThreadNew(IdleEnterTask,NULL,&IdleEnterTask_attributes);
-	//½øÈëË¯ÃßÄ£Ê½¿ØÖÆÏß³Ì
+	//è¿›å…¥ç¡çœ æ¨¡å¼æ§åˆ¶çº¿ç¨‹
 	StopEnterTaskHandle = osThreadNew(StopEnterTask,NULL,&StopEnterTask_attributes);
 	
 	uint8_t HomeUpdateStr;
 	osMessageQueuePut(HomeUpdata_MessageQueue,&HomeUpdateStr,0,1);
 }
 
-/**
-  * @brief  FreeRTOS Tick Hook, to increase the LVGL tick
-  * @param  None
-  * @retval None
-  */
+/* FreeRTOS Tick Hookï¼Œç”¨äºæ›´æ–° LVGL çš„ç³»ç»ŸèŠ‚æ‹ã€‚ */
 void TaskTickHook(void)
 {
-	//Ìá¹©LVGLµÄĞÄÌøº¯Êı
+	//æä¾›LVGLçš„å¿ƒè·³å‡½æ•°
 	lv_tick_inc(1);
-	//Ãë±íStopWatch½çÃæµÄÊ±¼äÀ´Ô´
+	//ç§’è¡¨StopWatchç•Œé¢çš„æ—¶é—´æ¥æº
 	if(ui_StopWatch_Flag)
 	{
 		ui_StopWatch_Ms += 1;
@@ -224,7 +216,7 @@ void TaskTickHook(void)
 		{
 			ui_StopWatch_10Ms = 0;
 			ui_StopWatch_Sec += 1;
-			//´«µİĞÅºÅÁ¿
+			//ä¼ é€’ä¿¡å·é‡
 			uint8_t IdleBreakstr = 0;
 			osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 0);
 			
@@ -242,20 +234,16 @@ void TaskTickHook(void)
 	user_HR_timecount += 1;
 }
 
-/**
-  * @brief  LVGL Handler task, to run the lvgl
-  * @param  argument: Not used
-  * @retval None
-  */
+/* LVGL å¤„ç†ä»»åŠ¡ï¼Œè¿è¡Œå›¾å½¢åº“ã€‚ */
 void LvHandlerTask(void *argument)
 {
-	//Ò»¸öÔØÌå£¬ÓÃÓÚ´«µİĞÅºÅÁ¿£¬¸æËßIdleÏß³Ì£¬ÓĞLVGLÏß³Ì¹¤×÷£¬²»¿ÕÏĞ
+	//ä¸€ä¸ªè½½ä½“ï¼Œç”¨äºä¼ é€’ä¿¡å·é‡ï¼Œå‘Šè¯‰Idleçº¿ç¨‹ï¼Œæœ‰LVGLçº¿ç¨‹å·¥ä½œï¼Œä¸ç©ºé—²
 	uint8_t IdleBreakstr = 0;
 	while(1)
 	{
 		if(lv_disp_get_inactive_time(NULL)<1000)
 		{
-			//´«µİĞÅºÅÁ¿
+			//ä¼ é€’ä¿¡å·é‡
 			osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 0);
 		}
 		lv_task_handler();
@@ -263,14 +251,10 @@ void LvHandlerTask(void *argument)
 	}
 }
 
-/**
-  * @brief  Watch Dog Feed task
-  * @param  argument: Not used
-  * @retval None
-  */
+/* çœ‹é—¨ç‹—å–‚ç‹—ä»»åŠ¡ã€‚ */
 void WDOGFeedTask(void *argument)
 {
-	//owdg
+	// å¤–éƒ¨çœ‹é—¨ç‹—
 	WDOG_Port_Init();
 	while(1)
 	{

@@ -12,7 +12,7 @@ void HR_AlgoInit(void)
 	initQueue(&HR_List);
 }
 
-//Æ½¾ùÂË²¨Æ÷
+//å¹³å‡æ»¤æ³¢å™¨
 uint8_t Hr_Ave_Filter(uint32_t * HrList,uint8_t length)
 {
 	uint32_t ave;
@@ -27,9 +27,9 @@ uint8_t Hr_Ave_Filter(uint32_t * HrList,uint8_t length)
 
 uint8_t HR_Calculate(uint16_t present_dat,uint32_t present_time)
 {
-	//´æ´¢Á½¸ö·åÖµµãµÄÊ±¼ä
+	//å­˜å‚¨ä¸¤ä¸ªå³°å€¼ç‚¹çš„æ—¶é—´
 	static uint16_t peaks_time[] = {0,0};
-	//´æ´¢ĞÄÂÊ
+	//å­˜å‚¨å¿ƒç‡
 	static uint8_t HR = 0;
 	
 	if(isQueueFull(&datas))

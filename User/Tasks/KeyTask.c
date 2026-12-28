@@ -2,11 +2,7 @@
 #include "main.h"
 #include "Key.h"
 
-/**
-  * @brief  Key press check task
-  * @param  argument: Not used
-  * @retval None
-  */
+/* æŒ‰é”®æ£€æµ‹ä»»åŠ¡ã€‚ */
 void KeyTask(void *argument)
 {
 	uint8_t keystr = 0;
@@ -19,14 +15,14 @@ void KeyTask(void *argument)
 			case 1:
 				keystr = 1;
 				osMessageQueuePut(Key_MessageQueue,&keystr,0,1);
-				//´«µİĞÅºÅÁ¿
+				// å‘é€é€€å‡ºç©ºé—²çŠ¶æ€æ¶ˆæ¯
 				osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 0);
 				break;
 			
 			case 2:
 				keystr = 2;
 				osMessageQueuePut(Key_MessageQueue,&keystr,0,1);
-				//´«µİĞÅºÅÁ¿
+				// å‘é€é€€å‡ºç©ºé—²çŠ¶æ€æ¶ˆæ¯
 				osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 0);
 				break;
 		}

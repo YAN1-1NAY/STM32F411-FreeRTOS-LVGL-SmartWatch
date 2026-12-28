@@ -15,11 +15,11 @@ extern "C" {
 extern osMessageQueueId_t Key_MessageQueue;
 extern osMessageQueueId_t HomeUpdata_MessageQueue;
 extern osMessageQueueId_t DataSave_MessageQueue;
-//ĞÅºÅÁ¿ÓÃ·¨£¬±êÖ¾ÆÁÄ»¿ÕÏĞ£¬ĞèÒª±ä°µ
+//ä¿¡å·é‡ç”¨æ³•ï¼Œæ ‡å¿—å±å¹•ç©ºé—²ï¼Œéœ€è¦å˜æš—
 extern osMessageQueueId_t Idle_MessageQueue;
-//ĞÅºÅÁ¿ÓÃ·¨£¬±êÖ¾ÆÁÄ»²»¿ÕÏĞ£¬ĞèÒª°´ÕÕÓÃ»§Éè¶¨ÁÁ¶È
+//ä¿¡å·é‡ç”¨æ³•ï¼Œæ ‡å¿—å±å¹•ä¸ç©ºé—²ï¼Œéœ€è¦æŒ‰ç…§ç”¨æˆ·è®¾å®šäº®åº¦
 extern osMessageQueueId_t IdleBreak_MessageQueue;
-//ĞÅºÅÁ¿ÓÃ·¨£¬±êÖ¾ĞèÒª½øÈëË¯Ãß×´Ì¬
+//ä¿¡å·é‡ç”¨æ³•ï¼Œæ ‡å¿—éœ€è¦è¿›å…¥ç¡çœ çŠ¶æ€
 extern osMessageQueueId_t Stop_MessageQueue;
 
 extern osSemaphoreId_t ui_sempr;

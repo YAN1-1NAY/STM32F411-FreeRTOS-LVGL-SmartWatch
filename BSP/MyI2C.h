@@ -10,9 +10,9 @@ typedef struct
 	uint16_t IIC_SDA_PIN;
 	uint16_t IIC_SCL_PIN;
 	//void (*CLK_ENABLE)(void);
-}iic_bus_t;  //ÔÚ×ÜÏßÉÏ×¢²á´Ó»úÉè±¸µÄ½á¹¹Ìå
+}iic_bus_t;  //åœ¨æ€»çº¿ä¸Šæ³¨å†Œä»æœºè®¾å¤‡çš„ç»“æ„ä½“
 
-//Í¨ĞÅĞ­Òé
+//é€šä¿¡åè®®
 void IICStart(iic_bus_t *bus);
 void IICStop(iic_bus_t *bus);
 unsigned char IICWaitAck(iic_bus_t *bus);
@@ -22,7 +22,7 @@ void IICSendByte(iic_bus_t *bus, unsigned char cSendByte);
 unsigned char IICReceiveByte(iic_bus_t *bus);
 void IICInit(iic_bus_t *bus);
 
-//Í¨ĞÅÊ±Ğò
+//é€šä¿¡æ—¶åº
 uint8_t IIC_Write_One_Byte(iic_bus_t *bus, uint8_t daddr,uint8_t reg,uint8_t data);
 uint8_t IIC_Write_Multi_Byte(iic_bus_t *bus, uint8_t daddr,uint8_t reg,uint8_t length,uint8_t buff[]);
 unsigned char IIC_Read_One_Byte(iic_bus_t *bus, uint8_t daddr,uint8_t reg);

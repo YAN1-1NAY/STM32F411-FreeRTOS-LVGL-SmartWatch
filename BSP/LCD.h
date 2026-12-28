@@ -7,8 +7,8 @@
 //extern osSemaphoreId_t DMA_SemaphoreHandle; 
 //extern void (*dma_callback)(void);
 
-//------------ÉèÖÃºáÆÁ»òÕßÊúÆÁÏÔÊ¾ 0»ò1ÎªÊúÆÁ 2»ò3ÎªºáÆÁ------------
-//------------0»ò1Çø·ÖÄÄ±ßÊÇµ×²¿£¬Èç¹ûÉÏÏÂµßµ¹×óÓÒÏà·´¾Íµ÷Õâ¸ö
+//------------è®¾ç½®æ¨ªå±æˆ–è€…ç«–å±æ˜¾ç¤º 0æˆ–1ä¸ºç«–å± 2æˆ–3ä¸ºæ¨ªå±------------
+//------------0æˆ–1åŒºåˆ†å“ªè¾¹æ˜¯åº•éƒ¨ï¼Œå¦‚æœä¸Šä¸‹é¢ å€’å·¦å³ç›¸åå°±è°ƒè¿™ä¸ª
 #define USE_HORIZONTAL 0  
 
 #if USE_HORIZONTAL==0||USE_HORIZONTAL==1
@@ -20,44 +20,44 @@
 #define LCD_H 240
 #endif
 
-//-----------------LCD¶Ë¿Ú¶¨Òå---------------- 
+//-----------------LCDç«¯å£å®šä¹‰---------------- 
 #define SCLK_PORT			GPIOB
-#define SCLK_PIN			GPIO_PIN_3  //Ê±ÖÓÏß
+#define SCLK_PIN			GPIO_PIN_3  //æ—¶é’Ÿçº¿
 
 #define SDA_PORT			GPIOB
-#define SDA_PIN				GPIO_PIN_5  //µ¥Ïò´«Êä£¬µ¥Æ¬»ú·¢LCDÊÕ
+#define SDA_PIN				GPIO_PIN_5  //å•å‘ä¼ è¾“ï¼Œå•ç‰‡æœºå‘LCDæ”¶
  
 #define RES_PORT			GPIOB
-#define RES_PIN				GPIO_PIN_7  //¸´Î»ĞÅºÅ
+#define RES_PIN				GPIO_PIN_7  //å¤ä½ä¿¡å·
 
 #define DC_PORT				GPIOB
-#define DC_PIN				GPIO_PIN_9  //Data\Comman 0ÔòĞ´ÈëÃüÁî£¬1ÔòĞ´ÈëÊı¾İ
+#define DC_PIN				GPIO_PIN_9  //Data\Comman 0åˆ™å†™å…¥å‘½ä»¤ï¼Œ1åˆ™å†™å…¥æ•°æ®
 
 #define CS_PORT				GPIOB
-#define CS_PIN				GPIO_PIN_8  //Æ¬Ñ¡
+#define CS_PIN				GPIO_PIN_8  //ç‰‡é€‰
 
 #define BLK_PORT			GPIOB
-#define BLK_PIN				GPIO_PIN_0  //±³¹â¿ØÖÆÏß
+#define BLK_PIN				GPIO_PIN_0  //èƒŒå…‰æ§åˆ¶çº¿
 
 #define LCD_SCLK_Clr() HAL_GPIO_WritePin(SCLK_PORT,SCLK_PIN,GPIO_PIN_RESET)//SCL=SCLK
 #define LCD_SCLK_Set() HAL_GPIO_WritePin(SCLK_PORT,SCLK_PIN,GPIO_PIN_SET)
 
-#define LCD_MOSI_Clr() HAL_GPIO_WritePin(SDA_PORT,SDA_PIN,GPIO_PIN_RESET)//SDA=MOSI
+#define LCD_MOSI_Clr() HAL_GPIO_WritePin(SDA_PORT,SDA_PIN,GPIO_PIN_RESET)// å¤ä½
 #define LCD_MOSI_Set() HAL_GPIO_WritePin(SDA_PORT,SDA_PIN,GPIO_PIN_SET)
 
-#define LCD_RES_Clr()  HAL_GPIO_WritePin(RES_PORT,RES_PIN,GPIO_PIN_RESET)//RES
+#define LCD_RES_Clr()  HAL_GPIO_WritePin(RES_PORT,RES_PIN,GPIO_PIN_RESET)// æ•°æ®/å‘½ä»¤é€‰æ‹©
 #define LCD_RES_Set()  HAL_GPIO_WritePin(RES_PORT,RES_PIN,GPIO_PIN_SET)
 
-#define LCD_DC_Clr()   HAL_GPIO_WritePin(DC_PORT,DC_PIN,GPIO_PIN_RESET)//DC
+#define LCD_DC_Clr()   HAL_GPIO_WritePin(DC_PORT,DC_PIN,GPIO_PIN_RESET)// ç‰‡é€‰
 #define LCD_DC_Set()   HAL_GPIO_WritePin(DC_PORT,DC_PIN,GPIO_PIN_SET)
  		     
-#define LCD_CS_Clr()   HAL_GPIO_WritePin(CS_PORT,CS_PIN,GPIO_PIN_RESET)//CS
+#define LCD_CS_Clr()   HAL_GPIO_WritePin(CS_PORT,CS_PIN,GPIO_PIN_RESET)// èƒŒå…‰æ§åˆ¶
 #define LCD_CS_Set()   HAL_GPIO_WritePin(CS_PORT,CS_PIN,GPIO_PIN_SET)
 
 #define LCD_BLK_Clr()  HAL_GPIO_WritePin(BLK_PORT,BLK_PIN,GPIO_PIN_RESET)//BLK
 #define LCD_BLK_Set()  HAL_GPIO_WritePin(BLK_PORT,BLK_PIN,GPIO_PIN_SET)
 
-//»­±ÊÑÕÉ«
+//ç”»ç¬”é¢œè‰²
 #define WHITE         	 0xFFFF
 #define BLACK         	 0x0000	  
 #define BLUE           	 0x001F  
@@ -69,23 +69,23 @@
 #define GREEN         	 0x07E0
 #define CYAN          	 0x7FFF
 #define YELLOW        	 0xFFE0
-#define BROWN 			 0XBC40 //×ØÉ«
-#define BRRED 			 0XFC07 //×ØºìÉ«
-#define GRAY  			 0X8430 //»ÒÉ«
-#define DARKBLUE      	 0X01CF	//ÉîÀ¶É«
-#define LIGHTBLUE      	 0X7D7C	//Ç³À¶É«  
-#define GRAYBLUE       	 0X5458 //»ÒÀ¶É«
-#define LIGHTGREEN     	 0X841F //Ç³ÂÌÉ«
-#define LGRAY 			 0XC618 //Ç³»ÒÉ«(PANNEL),´°Ìå±³¾°É«
-#define LGRAYBLUE        0XA651 //Ç³»ÒÀ¶É«(ÖĞ¼ä²ãÑÕÉ«)
-#define LBBLUE           0X2B12 //Ç³×ØÀ¶É«(Ñ¡ÔñÌõÄ¿µÄ·´É«)
+#define BROWN 			 0XBC40 //æ£•è‰²
+#define BRRED 			 0XFC07 //æ£•çº¢è‰²
+#define GRAY  			 0X8430 //ç°è‰²
+#define DARKBLUE      	 0X01CF	//æ·±è“è‰²
+#define LIGHTBLUE      	 0X7D7C	//æµ…è“è‰²  
+#define GRAYBLUE       	 0X5458 //ç°è“è‰²
+#define LIGHTGREEN     	 0X841F //æµ…ç»¿è‰²
+#define LGRAY 			 0XC618 //æµ…ç°è‰²(PANNEL),çª—ä½“èƒŒæ™¯è‰²
+#define LGRAYBLUE        0XA651 //æµ…ç°è“è‰²(ä¸­é—´å±‚é¢œè‰²)
+#define LBBLUE           0X2B12 //æµ…æ£•è“è‰²(é€‰æ‹©æ¡ç›®çš„åè‰²)
 
 
-//-------------------------------·Ö¸îÏß-------------------------------
-//-------------------------------·Ö¸îÏß-------------------------------
-//-------------------------------·Ö¸îÏß-------------------------------
+//-------------------------------åˆ†å‰²çº¿-------------------------------
+//-------------------------------åˆ†å‰²çº¿-------------------------------
+//-------------------------------åˆ†å‰²çº¿-------------------------------
 
-//LCDÏÔÊ¾Çı¶¯µÄ»ù´¡º¯Êı
+//LCDæ˜¾ç¤ºé©±åŠ¨çš„åŸºç¡€å‡½æ•°
 void LCD_GPIO_Init(void);
 void LCD_Write_Bus(uint8_t data);
 void LCD_Write_Data8(uint8_t data);
@@ -99,7 +99,7 @@ void LCD_ST7789_SleepIn(void);
 void LCD_ST7789_SleepOut(void);
 void LCD_Init(void);
 
-//LCDµÄ»æÍ¼º¯Êı
+//LCDçš„ç»˜å›¾å‡½æ•°
 void LCD_Fill(uint16_t xstart,uint16_t ystart,uint16_t xend,uint16_t yend,uint16_t color);
 //void LCD_Color_Fill(uint16_t xstart,uint16_t ystart,uint16_t xend,uint16_t yend,lv_color_t  *color);
 void LCD_Color_Fill(uint16_t xsta,uint16_t ysta,uint16_t xend,uint16_t yend,uint16_t *color_p);

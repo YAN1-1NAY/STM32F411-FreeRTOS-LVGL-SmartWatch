@@ -2,30 +2,30 @@
 #include "gui_guider.h"
 PageStack_t PageStack;
 
-/******************************Õ»µÄ»ù±¾²Ù×÷******************************/
+/******************************æ ˆçš„åŸºæœ¬æ“ä½œ******************************/
 
 static void page_stack_init(PageStack_t* stack)
 {
-	//Õ»¶¥Ö¸ÕëÖÃ0
+	//æ ˆé¡¶æŒ‡é’ˆç½®0
 	stack->top = 0;
 }
 
 static uint8_t page_stack_push(PageStack_t* stack,Page_t* page)
 {
-	//Ô½½çÅĞ¶Ï
+	//è¶Šç•Œåˆ¤æ–­
 	if(stack->top >= MAX_DEPTH)
 		return -1;
-	//½«stackÕâ¸ö¶ÔÏóµÄpageÒ³ÃæÕ»µÄÕ»¶¥¸³Öµ£¬È»ºó½«ÆäÉî¶È¼Ó1,
+	//å°†stackè¿™ä¸ªå¯¹è±¡çš„pageé¡µé¢æ ˆçš„æ ˆé¡¶èµ‹å€¼ï¼Œç„¶åå°†å…¶æ·±åº¦åŠ 1,
 	stack->page[stack->top++] = page;
 	return 0;
 }
 
 static uint8_t page_stack_pop(PageStack_t* stack)
 {
-	//Ô½½çÅĞ¶Ï
+	//è¶Šç•Œåˆ¤æ–­
 	if(stack->top <= 0)
 		return -1;
-	//½«Õ»¶¥Ö¸ÕëÏòÏÂÒÆ¶¯Ò»Î»£¬È»ºóµ÷ÓÃ¸ÃÒ³ÃæµÄÎö¹¹º¯Êı(deinit())
+	//å°†æ ˆé¡¶æŒ‡é’ˆå‘ä¸‹ç§»åŠ¨ä¸€ä½ï¼Œç„¶åè°ƒç”¨è¯¥é¡µé¢çš„ææ„å‡½æ•°(deinit())
 	stack->page[--stack->top]->deinit();
 	return 0;
 }
@@ -37,50 +37,50 @@ static uint8_t page_stack_is_empty(const PageStack_t* stack)
 
 static Page_t* get_top_page(PageStack_t* stack)
 {
-		//ÅĞ¿Õ
+		//åˆ¤ç©º
 	if(stack->top == 0)
 	{
 		return NULL;
 	}
 	
-	//·µ»ØÕ»¶¥Ò³ÃæÖ¸Õë
+	//è¿”å›æ ˆé¡¶é¡µé¢æŒ‡é’ˆ
 	return stack->page[stack->top - 1];
 }
 
 
-/******************************·â×°º¯Êı******************************/
+/******************************å°è£…å‡½æ•°******************************/
 
 
 /**
- * »ñÈ¡µ±Ç°Ò³Ãæ£¨Õ»¶¥Ò³Ãæ£©µÄÖ¸Õë¡£
+ * è·å–å½“å‰é¡µé¢ï¼ˆæ ˆé¡¶é¡µé¢ï¼‰çš„æŒ‡é’ˆã€‚
  *
- * @param NULL
- * @return ·µ»Øµ±Ç°Ò³ÃæµÄÖ¸Õë£¬Èç¹ûÕ»Îª¿ÕÔò·µ»ØNULL¡£
+ * @param æ— 
+ * @return è¿”å›å½“å‰é¡µé¢çš„æŒ‡é’ˆï¼Œå¦‚æœæ ˆä¸ºç©ºåˆ™è¿”å›NULLã€‚
  */
 Page_t* Page_Get_NowPage(void) {
     return get_top_page(&PageStack);
 }
 
 /**
- * back to previous page
+ * è¿”å›ä¸Šä¸€é¡µé¢
  *
- * @param uiÖ¸Õë
- * @return NULL
+ * @param uiæŒ‡é’ˆ
+ * @return æ— 
  */
 void Page_Back(lv_ui *ui)
 {
-	//ÅĞ¿Õ
+	//åˆ¤ç©º
 	if(page_stack_is_empty(&PageStack))
 	{
 		return;
 	}
 	
-	//µ¯³öµ±Ç°Ò³Ãæ
+	//å¼¹å‡ºå½“å‰é¡µé¢
 	page_stack_pop(&PageStack);
 	
 	if(page_stack_is_empty(&PageStack))
 	{
-		//Èç¹ûÕ»¿Õ£¬ÈëÕ»HomeºÍMenu,È»ºó¼ÓÔØMenu½çÃæ
+		//å¦‚æœæ ˆç©ºï¼Œå…¥æ ˆHomeå’ŒMenu,ç„¶ååŠ è½½Menuç•Œé¢
 		page_stack_push(&PageStack,&Page_Home);
 		page_stack_push(&PageStack,&Page_Menu);
 		Page_Menu.init(ui);
@@ -88,7 +88,7 @@ void Page_Back(lv_ui *ui)
 	}
 	else
 	{
-		//ÇĞ»»µ½ÉÏÒ»½çÃæ
+		//åˆ‡æ¢åˆ°ä¸Šä¸€ç•Œé¢
 		Page_t *previous_page = PageStack.page[PageStack.top - 1];
 		previous_page->init(ui);
 		lv_scr_load_anim(*previous_page->page_obj,LV_SCR_LOAD_ANIM_FADE_ON,100,0,true);
@@ -97,14 +97,14 @@ void Page_Back(lv_ui *ui)
 }
 
 /**
- * back to bottom page home page
+ * è¿”å›æ ˆåº•ä¸»é¡µ
  *
- * @param uiÖ¸Õë
- * @return NULL
+ * @param uiæŒ‡é’ˆ
+ * @return æ— 
  */
 void Page_Back_Bottom(lv_ui *ui)
 {
-	//ÅĞ¿Õ
+	//åˆ¤ç©º
 	if(page_stack_is_empty(&PageStack))
 	{
 		return;
@@ -112,45 +112,45 @@ void Page_Back_Bottom(lv_ui *ui)
 	while(PageStack.top > 1)
 	{
 		page_stack_pop(&PageStack);
-		//³õÊ¼»¯ĞÂ½çÃæ
+		//åˆå§‹åŒ–æ–°ç•Œé¢
 		PageStack.page[PageStack.top - 1]->init(ui);
-		//¼ÓÔØĞÂ½çÃæ
+		//åŠ è½½æ–°ç•Œé¢
 		lv_scr_load_anim(*PageStack.page[PageStack.top - 1]->page_obj,LV_SCR_LOAD_ANIM_FADE_ON,100,0,true);
 	}
 }
 
 /**
- * Load a new page to stack top
+ * å°†æ–°é¡µé¢å‹å…¥æ ˆé¡¶å¹¶åŠ è½½
  *
- * @param uiÖ¸Õë
- * @param newPage Page_t a new page
- * @return NULL
+ * @param uiæŒ‡é’ˆ
+ * @param newPage æ–°é¡µé¢çš„ Page_t æŒ‡é’ˆ
+ * @return æ— 
  */
 void Page_Load(lv_ui *ui,Page_t *newPage) 
 {
 	if(PageStack.top >= MAX_DEPTH - 1)
 	{
-		//ÅĞÂú
+		//åˆ¤æ»¡
 		return;
 	}
 	
 	if(PageStack.top > 0)
 	{
-		//ÈôÒ³ÃæÕ»·Ç¿Õ£¬Îö¹¹µ±Ç°Ò³Ãæ
+		//è‹¥é¡µé¢æ ˆéç©ºï¼Œææ„å½“å‰é¡µé¢
 		PageStack.page[PageStack.top - 1]->deinit();
 	}
 	
-	//½«ĞÂ½çÃæÍÆÈëÒ³ÃæÕ»
+	//å°†æ–°ç•Œé¢æ¨å…¥é¡µé¢æ ˆ
 	page_stack_push(&PageStack,newPage);
 	newPage->init(ui);
 	lv_scr_load_anim(*newPage->page_obj,LV_SCR_LOAD_ANIM_FADE_ON,100,0,true);
 }
 
 /**
- * initialize the page manager & start home page
+ * åˆå§‹åŒ–é¡µé¢ç®¡ç†å™¨å¹¶åŠ è½½ä¸»é¡µ
  *
- * @param uiÖ¸Õë
- * @return NULL
+ * @param uiæŒ‡é’ˆ
+ * @return æ— 
  */
 void Pages_init(lv_ui *ui) 
 {

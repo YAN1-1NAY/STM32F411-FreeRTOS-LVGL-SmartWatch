@@ -1,30 +1,26 @@
-//System
+// ç³»ç»Ÿ
 #include "main.h"
 
-//Task
+// ä»»åŠ¡
 #include "TaskInit.h"
 #include "ScrRenewTask.h"
 #include "SensorUpdateTask.h"
 
-//Sensor
+// ä¼ æ„Ÿå™¨
 #include "AHT21.h"
 #include "LSM303.h"
 #include "SPL06_001.h"
 #include "em70x8.h"
 #include "HrAlgorythm.h"
 
-//MidFuc
+// ä¸­é—´å±‚
 #include "HWDataAccess.h"
 #include "PageManager.h"
 
 uint32_t user_HR_timecount = 0;
 
 
-/**
-  * @brief  MPU6050 Check the state
-  * @param  argument: Not used
-  * @retval None
-  */
+/* MPU6050 çŠ¶æ€æ£€æµ‹ä»»åŠ¡ã€‚ */
 void MPUCheckTask(void *argument)
 {
 	while(1)
@@ -37,14 +33,14 @@ void MPUCheckTask(void *argument)
 		{
 			if(WRIST_UP == HWInterface.IMU.wrist_state)
 			{
-				//ÊÖÍó´¹ÏÂ£¬²¢ÇÒ´¦ÔÚÌØ¶¨½çÃæÔò¹Ø»ú
+				//æ‰‹è…•å‚ä¸‹ï¼Œå¹¶ä¸”å¤„åœ¨ç‰¹å®šç•Œé¢åˆ™å…³æœº
 				HWInterface.IMU.wrist_state = WRIST_DOWN;
 				if( Page_Get_NowPage()->page_obj == &guider_ui.Home ||
 						Page_Get_NowPage()->page_obj == &guider_ui.Menu ||
 						Page_Get_NowPage()->page_obj == &guider_ui.Setting )
 					{
 						uint8_t Stopstr;
-						osMessageQueuePut(Stop_MessageQueue, &Stopstr, 0, 1);//sleep
+						osMessageQueuePut(Stop_MessageQueue, &Stopstr, 0, 1);// ä¼‘çœ 
 					}
 				
 				HWInterface.IMU.wrist_state = WRIST_DOWN;
@@ -54,11 +50,7 @@ void MPUCheckTask(void *argument)
 	}
 }	
 
-/**
-  * @brief  HR data renew task
-  * @param  argument: Not used
-  * @retval None
-  */
+/* å¿ƒç‡æ•°æ®åˆ·æ–°ä»»åŠ¡ã€‚ */
 void HRDataUpdateTask(void *argument)
 {
 	uint16_t dat = 0;
@@ -68,7 +60,7 @@ void HRDataUpdateTask(void *argument)
 	{
 		if(Page_Get_NowPage()->page_obj == &guider_ui.Heart)
 		{
-			//´«µİĞÅºÅÁ¿
+			//ä¼ é€’ä¿¡å·é‡
 			 osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 0);
 			EM7028_hrs_Enable();
 			if(!HWInterface.HR_meter.ConnectionError)
@@ -86,22 +78,18 @@ void HRDataUpdateTask(void *argument)
 	}
 }
 
-/**
-  * @brief  Sensor data update task
-  * @param  argument: Not used
-  * @retval None
-  */
+/* ä¼ æ„Ÿå™¨æ•°æ®æ›´æ–°ä»»åŠ¡ã€‚ */
  void SensorDataUpdateTask(void *argument)
  {
-	 //´«µİĞÅºÅÁ¿
+	 //ä¼ é€’ä¿¡å·é‡
 	uint8_t IdleBreakstr = 0;
 	 while(1)
 	 {
-		 //Home½çÃæ
+		 //Homeç•Œé¢
 		 uint8_t HomeUpdateStr;
 		 if(osMessageQueueGet(HomeUpdata_MessageQueue,&HomeUpdateStr,NULL,0) == osOK)
 		 {
-			 //Power
+			 // ç”µé‡
 			 HWInterface.Power.power_remain = HWInterface.Power.BatCalculate();
 			 if(HWInterface.Power.power_remain>0  &&  HWInterface.Power.power_remain<=100)
 			 {
@@ -111,13 +99,13 @@ void HRDataUpdateTask(void *argument)
 				 HWInterface.Power.power_remain = 0;
 			 }
 			 
-			 //Temp & Humi
+			 // æ¸©æ¹¿åº¦
 			 if(!(HWInterface.AHT21.ConnectionError))
 			 {
-				 //»ñÈ¡´«¸ĞÆ÷Êı¾İ
+				 //è·å–ä¼ æ„Ÿå™¨æ•°æ®
 				 float humi,temp;
 				 HWInterface.AHT21.GetHumiTemp(&humi,&temp);
-				 //¼ì²éÊı¾İ
+				 //æ£€æŸ¥æ•°æ®
 				 if((temp>-10 && temp<50) && (humi>0 && humi<100))
 				 {
 					 HWInterface.AHT21.humidity = humi;
@@ -125,25 +113,25 @@ void HRDataUpdateTask(void *argument)
 				 }
 			 }
 			 
-			 //Step
+			 // æ­¥æ•°
 			 if(!(HWInterface.IMU.ConnectionError))
 			 {
 				 HWInterface.IMU.Steps = HWInterface.IMU.GetSteps();
 			 }
-			 //»¹²îÒ»¸öDateSaveµÄ²¿·Ö
+			 //è¿˜å·®ä¸€ä¸ªDateSaveçš„éƒ¨åˆ†
 		 }
 		 
-		 //EnvÎÂÊª¶È½çÃæ
+		 //Envæ¸©æ¹¿åº¦ç•Œé¢
 		 else if(Page_Get_NowPage()->page_obj == &guider_ui.Environment)
 		 {
-			 //´«µİĞÅºÅÁ¿
+			 //ä¼ é€’ä¿¡å·é‡
 			 osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 0);
 			 if(!HWInterface.AHT21.ConnectionError)
 			 {
-				 //»ñÈ¡´«¸ĞÆ÷Êı¾İ
+				 //è·å–ä¼ æ„Ÿå™¨æ•°æ®
 				 float humi,temp;
 				 HWInterface.AHT21.GetHumiTemp(&humi,&temp);
-				 //¼ì²éÊı¾İ
+				 //æ£€æŸ¥æ•°æ®
 				 if((temp>-10 && temp<50) && (humi>0 && humi<100))
 				 {
 					 HWInterface.AHT21.humidity = humi;
@@ -152,31 +140,31 @@ void HRDataUpdateTask(void *argument)
 			 }
 		 }
 		 
-		 //CompassÖ¸ÄÏÕë½çÃæ
+		 //CompassæŒ‡å—é’ˆç•Œé¢
 		 else if(Page_Get_NowPage()->page_obj == &guider_ui.Compass)
 		 {
-			 //´«µİĞÅºÅÁ¿
+			 //ä¼ é€’ä¿¡å·é‡
 			 osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 0);
 			 
-			 //LSM303Ö¸ÄÏÕëÊı¾İ¸üĞÂ
+			 //LSM303æŒ‡å—é’ˆæ•°æ®æ›´æ–°
 			 LSM303DLH_Wakeup();
 			 if(!HWInterface.Ecompass.ConnectionError)
 			 {
-				 //²âÁ¿
+				 //æµ‹é‡
 				int16_t Xa,Ya,Za,Xm,Ym,Zm;
 				LSM303_ReadAcceleration(&Xa,&Ya,&Za);
 				LSM303_ReadMagnetic(&Xm,&Ym,&Zm);
-				float temp = Azimuth_Calculate(Xa,Ya,Za,Xm,Ym,Zm)+0;//0 offset
+				float temp = Azimuth_Calculate(Xa,Ya,Za,Xm,Ym,Zm)+0;// åç§»é‡ä¸º 0
 				if(temp<0)
 				{temp+=360;}
-				//check
+				// æ£€æŸ¥æ–¹ä½è§’èŒƒå›´
 				if(temp>=0 && temp<=360)
 				{
 					HWInterface.Ecompass.direction = (uint16_t)temp;
 				}
 			 }
 			 
-			 //SPL06_001º£°ÎÊı¾İ¸üĞÂ
+			 //SPL06_001æµ·æ‹”æ•°æ®æ›´æ–°
 			 if(!HWInterface.Barometer.ConnectionError)
 			 {
 				 float alti = Altitude_Calculate();

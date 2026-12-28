@@ -1,19 +1,19 @@
-//System
+// ç³»ç»Ÿ
 #include "main.h"
 #include "delay.h"
 #include "stm32f4xx_it.h"
 
-//USER
+// ç”¨æˆ·å±‚
 #include "TaskInit.h"
 #include "HWDataAccess.h"
 
-//BSP
+// æ¿çº§é©±åŠ¨
 #include "LCD.h"
 #include "key.h"
 #include "CST816.h"
 #include "Power.h"
 
-//UI
+// ç•Œé¢
 #include "lvgl.h"
 #include "lv_port_disp.h"
 #include "lv_port_indev.h"
@@ -28,60 +28,60 @@ void HardwareInitTask(void *argument)
 	{
 		vTaskSuspendAll();
 		
-		//RTC Wake
+		// RTC å”¤é†’
 		if(HAL_RTCEx_SetWakeUpTimer_IT(&hrtc,2000,RTC_WAKEUPCLOCK_RTCCLK_DIV16) != HAL_OK)
 		{
 			Error_Handler();
 		}
 		
-		//USART Start
+		// åˆå§‹åŒ–ä¸²å£
 		HAL_UART_Receive_DMA(&huart1,(uint8_t*)HardInt_receive_str,25);
 		__HAL_UART_ENABLE_IT(&huart1,UART_IT_IDLE);
 		
-		//PWM Start
+		// å¯åŠ¨ PWM
 		HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_3);
 		
-		//System delay Start
+		// åˆå§‹åŒ–ç³»ç»Ÿå»¶æ—¶
 		delay_init();
 		
-		//Power Start
+		// åˆå§‹åŒ–ç”µæº
 		Power_Init();
 		
-		//Key
+		// æŒ‰é”®
 		Key_Port_Init();
 		
 		
-		//Sensors
+		// ä¼ æ„Ÿå™¨
 		uint8_t cnt = 3;
-		//ÎÂÊª¶ÈAHT21
+		//æ¸©æ¹¿åº¦AHT21
 		while(cnt && HWInterface.AHT21.ConnectionError)
 		{
 			cnt--;
-			//¼ÆÊı´ÎÊıcntÖ®ºó£¬Èô³õÊ¼»¯Íê³É£¬Ôò·µ»Ø0
+			//è®¡æ•°æ¬¡æ•°cntä¹‹åï¼Œè‹¥åˆå§‹åŒ–å®Œæˆï¼Œåˆ™è¿”å›0
 			HWInterface.AHT21.ConnectionError = HWInterface.AHT21.Init();
 		}
-		//Ö¸ÄÏÕëLSM303
+		//æŒ‡å—é’ˆLSM303
 		cnt = 3;
 		while(cnt && HWInterface.Ecompass.ConnectionError)
 		{
 			cnt--;
 			HWInterface.Ecompass.ConnectionError = HWInterface.Ecompass.Init();
 		}
-		//ÆøÑ¹¼ÆSPL06_001
+		//æ°”å‹è®¡SPL06_001
 		cnt = 3;
 		while(cnt && HWInterface.Barometer.ConnectionError)
 		{
 			cnt--;
 			HWInterface.Barometer.ConnectionError = HWInterface.Barometer.Init();
 		}
-		//MPU6050
+		// MPU6050 å§¿æ€ä¼ æ„Ÿå™¨
 		cnt = 3;
 		while(cnt && HWInterface.IMU.ConnectionError)
 		{
 			cnt--;
 			HWInterface.IMU.ConnectionError = HWInterface.IMU.Init();
 		}
-		//ĞÄÂÊEM70X8
+		//å¿ƒç‡EM70X8
 		cnt = 3;
 		while(cnt && HWInterface.HR_meter.ConnectionError)
 		{
@@ -91,11 +91,11 @@ void HardwareInitTask(void *argument)
 		if(!HWInterface.HR_meter.ConnectionError)
 			HWInterface.HR_meter.Sleep();
 		
-		//Touch
+		// è§¦æ‘¸å±
 		CST816_GPIO_Init();
 		CST816_RESET();
 		
-		//LCD
+		// æ¶²æ™¶å±
 		LCD_Init();
 		LCD_Fill(0,0, LCD_W, LCD_H, BLACK);
 		delay_ms(10);
@@ -104,15 +104,15 @@ void HardwareInitTask(void *argument)
 		delay_ms(1500);
 		LCD_Fill(0, LCD_H/2-24, LCD_W, LCD_H/2+49, BLACK);
 		
-		//LVGL
+		// LVGL åˆå§‹åŒ–
 		lv_init();
 		lv_port_disp_init();
 		lv_port_indev_init();
 		
-		//GUI GuiderµÄº¯ÊıÈë¿Ú
+		//GUI Guiderçš„å‡½æ•°å…¥å£
 		setup_ui(&guider_ui);
 		events_init(&guider_ui);
-		//ÊÍ·ÅĞÅºÅÁ¿
+		//é‡Šæ”¾ä¿¡å·é‡
 		osSemaphoreRelease(ui_sempr);
 		xTaskResumeAll();
 		vTaskDelete(NULL);

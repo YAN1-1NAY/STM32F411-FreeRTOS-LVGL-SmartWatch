@@ -1,14 +1,14 @@
 #include "main.h"
 #include "stm32f4xx_it.h"
 
-//Task
+// ä»»åŠ¡
 #include "TaskInit.h"
 
-//LVGL
+// LVGL å›¾å½¢åº“
 #include "gui_guider.h"
 #include "custom.h"
 
-//BSP
+// æ¿çº§é©±åŠ¨
 #include "LCD.h"
 #include "CST816.h"
 #include "MPU6050.h"
@@ -16,29 +16,25 @@
 #include "WDOG.h"
 #include "Power.h"
 
-//MidFuc
+// ä¸­é—´å±‚
 #include "HWDataAccess.h"
 
 uint16_t IdleTimerCount = 0;
 
-/**
-	* @brief  Enter Idle state
-  * @param  argument: Not used
-  * @retval None
-  */
+/* è¿›å…¥ç©ºé—²çŠ¶æ€ã€‚ */
 void IdleEnterTask(void *argument)	
 {
 	uint8_t Idlestr = 0;
 	uint8_t IdleBreakstr = 0;
 	while(1)
 	{
-		//¿ÕÏĞÊ±¼ä£¬ÆÁÄ»±ä°µ
+		//ç©ºé—²æ—¶é—´ï¼Œå±å¹•å˜æš—
 		if(osMessageQueueGet(Idle_MessageQueue,&Idlestr,NULL,1) == osOK)
 		{
 			LCD_Set_Light(5);
 		}
 		
-		//´òÆÆ¿ÕÏĞ£¬ÆÁÄ»°´ÕÕÓÃ»§Éè¶¨
+		//æ‰“ç ´ç©ºé—²ï¼Œå±å¹•æŒ‰ç…§ç”¨æˆ·è®¾å®š
 		if(osMessageQueueGet(IdleBreak_MessageQueue,&IdleBreakstr,NULL,1) == osOK)
 		{
 			IdleTimerCount = 0;
@@ -49,11 +45,7 @@ void IdleEnterTask(void *argument)
 }
 
 
-/**
-  * @brief  enter the stop mode and resume
-  * @param  argument: Not used
-  * @retval None
-  */
+/* è¿›å…¥ STOP æ¨¡å¼å¹¶å¤„ç†å”¤é†’åçš„æ¢å¤ã€‚ */
 void StopEnterTask(void *argument)
 {
 	uint8_t Stopstr;
@@ -63,37 +55,37 @@ void StopEnterTask(void *argument)
 	{
 		if(osMessageQueueGet(Stop_MessageQueue,&Stopstr,NULL,0) == osOK)
 		{
-			/*************************** Ë¯ÃßÇ°Ô¤´¦Àí ***************************/
+			/*************************** ç¡çœ å‰é¢„å¤„ç† ***************************/
 			sleep:
 			IdleTimerCount = 0;
 			
-			//Usart
+			// ä¸²å£
 			HAL_UART_MspDeInit(&huart1);
-			//LCD
+			// æ¶²æ™¶å±
 			LCD_RES_Clr();
 			LCD_Close_Light();
-			//CST816
+			// è§¦æ‘¸èŠ¯ç‰‡
 			CST816_Sleep();
 			
 			/***********************************************************************************/
 
-			/****************************** ½øÈëË¯Ãß *****************************/
+			/****************************** è¿›å…¥ç¡çœ  *****************************/
 
 			vTaskSuspendAll();
-			//¹Ø±Õ¿´ÃÅ¹·
+			//å…³é—­çœ‹é—¨ç‹—
 			WDOG_Disnable();
-			//¹Ø±ÕÏµÍ³Ê±ÖÓ
+			//å…³é—­ç³»ç»Ÿæ—¶é’Ÿ
 			CLEAR_BIT(SysTick->CTRL,SysTick_CTRL_TICKINT_Msk);
-			//½øÈëË¯ÃßÄ£Ê½
+			//è¿›å…¥ç¡çœ æ¨¡å¼
 			HAL_PWR_EnterSTOPMode(PWR_MAINREGULATOR_ON,PWR_STOPENTRY_WFI);
 			
-			/********************* ÕıÔÚË¯Ãß *********************/
+			/********************* æ­£åœ¨ç¡çœ  *********************/
 			
 			/***********************************************************************************/
 
-			/****************************** »½ĞÑÔ¤²Ù×÷ *****************************/
+			/****************************** å”¤é†’é¢„æ“ä½œ *****************************/
 
-			//resume run mode and reset the sysclk
+			// æ¢å¤è¿è¡Œæ¨¡å¼å¹¶é‡æ–°é…ç½®ç³»ç»Ÿæ—¶é’Ÿ
 			SET_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
 			HAL_SYSTICK_Config(SystemCoreClock / (1000U / uwTickFreq));
 			SystemClock_Config();
@@ -102,9 +94,9 @@ void StopEnterTask(void *argument)
 			
 			/***********************************************************************************/
 
-			/****************************** ÅĞ¶Ï»½ĞÑÀ´Ô´ *****************************/
+			/****************************** åˆ¤æ–­å”¤é†’æ¥æº *****************************/
 
-			//Ì§ÍóÁÁÆÁµÄÅĞ¶Ï
+			//æŠ¬è…•äº®å±çš„åˆ¤æ–­
 			if(HWInterface.IMU.wrist_is_enabled)
 			{
 				uint8_t hor;
@@ -113,7 +105,7 @@ void StopEnterTask(void *argument)
 				{
 					HWInterface.IMU.wrist_state = WRIST_UP;
 					Wrist_Flag = 1;
-					//resume, go on
+					// æ¢å¤è¿è¡Œ
 				}
 				else if(!hor && HWInterface.IMU.wrist_state == WRIST_UP)
 				{
@@ -123,12 +115,12 @@ void StopEnterTask(void *argument)
 				}
 			}
 			
-			//°´¼ü°´ÏÂµÄÅĞ¶Ï,»ò³äµçÖĞ¶Ï»½ĞÑ£¬»òÌ§ÆğÊÖÍó±êÖ¾
+			//æŒ‰é”®æŒ‰ä¸‹çš„åˆ¤æ–­,æˆ–å……ç”µä¸­æ–­å”¤é†’ï¼Œæˆ–æŠ¬èµ·æ‰‹è…•æ ‡å¿—
 			if(!KEY1 || KEY2 || HardInt_Charg_flag || Wrist_Flag)
 			{
-				Wrist_Flag = 0;//»Ö¸´
+				Wrist_Flag = 0;//æ¢å¤
 			}
-			else //¶¼²»ÊÇ£¬ÖØĞÂ½øÈëË¯Ãß
+			else //éƒ½ä¸æ˜¯ï¼Œé‡æ–°è¿›å…¥ç¡çœ 
 			{
 				IdleTimerCount = 0;
 				goto sleep;
@@ -136,18 +128,18 @@ void StopEnterTask(void *argument)
 			
 			/***********************************************************************************/
 
-			/****************************** ³¹µ×»½ĞÑ *****************************/
-			//Usart
+			/****************************** å½»åº•å”¤é†’ *****************************/
+			// ä¸²å£
 			HAL_UART_MspInit(&huart1);
-			//LCD
+			// æ¶²æ™¶å±
 			LCD_Init();
 			LCD_Set_Light(ui_LightSliderValue);
-			//CST816
+			// è§¦æ‘¸èŠ¯ç‰‡
 			CST816_Wakeup();
-			//check if is Charging
+			// æ£€æŸ¥å……ç”µçŠ¶æ€
 			if(ChargeCheck())
 			{HardInt_Charg_flag = 1;}
-			//send the Home Updata message
+			// å‘é€ä¸»é¡µåˆ·æ–°æ¶ˆæ¯
 			osMessageQueuePut(HomeUpdata_MessageQueue, &HomeUpdataStr, 0, 1);
 			/**************************************************************************************/
 			
@@ -161,18 +153,18 @@ void IdleTimerCallback(void *argument)
 	IdleTimerCount += 1;
 	if(IdleTimerCount == (ui_LightTimeVale * 10))
 	{
-		//ÔØÌå
+		//è½½ä½“
 		uint8_t Idlestr = 0;
-		//´«µİĞÅºÅÁ¿
+		//ä¼ é€’ä¿¡å·é‡
 		osMessageQueuePut(Idle_MessageQueue,&Idlestr,0,1);
 	}
 	if(IdleTimerCount == (ui_OffTimeVale * 10))
 	{
-		//ÔØÌå
+		//è½½ä½“
 		uint8_t Stopstr = 1;
-		//¸üĞÂ¿ÕÏĞÊ±¼ä¼ÆÊı
+		//æ›´æ–°ç©ºé—²æ—¶é—´è®¡æ•°
 		IdleTimerCount = 0;
-		//´«µİĞÅºÅÁ¿
+		//ä¼ é€’ä¿¡å·é‡
 		osMessageQueuePut(Stop_MessageQueue,&Stopstr,0,1);
 		
 	}

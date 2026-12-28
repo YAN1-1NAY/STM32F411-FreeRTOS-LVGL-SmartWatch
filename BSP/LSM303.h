@@ -3,11 +3,11 @@
 
 #include "MyI2C.h"
  
-//LSM303DLH �Ĵ�������
-//����
-#define	LSM303_CRA_REG_M					0x00	//RW
-#define	LSM303_CRB_REG_M					0x01	//RW
-#define	LSM303_MR_REG_M						0x02	//RW
+//LSM303DLH 寄存器定义
+//罗盘
+#define	LSM303_CRA_REG_M					0x00	// 读写
+#define	LSM303_CRB_REG_M					0x01	// 读写
+#define	LSM303_MR_REG_M						0x02	// 读写
 #define	LSM303_OUT_X_H_M					0x03	//R
 #define	LSM303_OUT_X_L_M					0x04	//R
 #define	LSM303_OUT_Z_H_M					0x05	//R
@@ -19,14 +19,14 @@
 #define	LSM303_IRB_REG_M					0x0B	//R
 #define	LSM303_IRC_REG_M					0x0C	//R
 	
-//���ٶ�
-#define	LSM303_CTRL_REG1_A					0x20	//RW
-#define	LSM303_CTRL_REG2_A					0x21	//RW
-#define	LSM303_CTRL_REG3_A					0x22	//RW
-#define	LSM303_CTRL_REG4_A					0x23	//RW
-#define	LSM303_CTRL_REG5_A					0x24	//RW
+//加速度
+#define	LSM303_CTRL_REG1_A					0x20	// 读写
+#define	LSM303_CTRL_REG2_A					0x21	// 读写
+#define	LSM303_CTRL_REG3_A					0x22	// 读写
+#define	LSM303_CTRL_REG4_A					0x23	// 读写
+#define	LSM303_CTRL_REG5_A					0x24	// 读写
 #define	LSM303_HP_FILTER_RESET_A		0x25	//R
-#define	LSM303_REFERENCE_A					0x26	//RW
+#define	LSM303_REFERENCE_A					0x26	// 读写
 #define	LSM303_STATUS_REG_A					0x27	//R
 #define	LSM303_OUT_X_L_A						0x28	//R
 #define	LSM303_OUT_X_H_A						0x29	//R
@@ -34,23 +34,23 @@
 #define	LSM303_OUT_Y_H_A						0x2B	//R
 #define	LSM303_OUT_Z_L_A						0x2C	//R
 #define	LSM303_OUT_Z_H_A						0x2D	//R
-#define	LSM303_INT1_CFG_A						0x30	//RW
+#define	LSM303_INT1_CFG_A						0x30	// 读写
 #define	LSM303_INT1_SOURCE_A				0x31	//R
-#define	LSM303_INT1_THS_A						0x32	//RW
-#define	LSM303_INT1_DURATION_A			0x33	//RW
-#define	LSM303_INT2_CFG_A						0x34	//RW
+#define	LSM303_INT1_THS_A						0x32	// 读写
+#define	LSM303_INT1_DURATION_A			0x33	// 读写
+#define	LSM303_INT2_CFG_A						0x34	// 读写
 #define	LSM303_INT2_SOURCE_A				0x35	//R
-#define	LSM303_INT2_THS_A						0x36	//RW
-#define	LSM303_INT2_DURATION_A			0x37	//RW
+#define	LSM303_INT2_THS_A						0x36	// 读写
+#define	LSM303_INT2_DURATION_A			0x37	// 读写
 
-//�¶�
+//温度
 #define TEMP_OUT_H_M								0x31	//R
 #define TEMP_OUT_L_M								0x32	//R
 
-#define LSM303_SlaveAddr_A					0x19	//���ٶȵ�ַ
-#define LSM303_SlaveAddr_M					0x1E	//�����ƺ��¶ȵĵ�ַ			
+#define LSM303_SlaveAddr_A					0x19	//加速度地址
+#define LSM303_SlaveAddr_M					0x1E	//磁力计和温度的地址			
 
-//functions
+// 函数声明
 unsigned char LSM303_ReadOneReg(unsigned char RegAddr);
 void LSM303_ReadMultiReg(unsigned char RegAddr, unsigned char RegNum, unsigned char DataBuff[]);
 unsigned char LSM303_Temp_ReadOneReg(unsigned char RegAddr);

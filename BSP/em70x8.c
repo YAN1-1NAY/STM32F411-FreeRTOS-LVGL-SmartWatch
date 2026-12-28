@@ -41,17 +41,17 @@ uint8_t EM7028_hrs_init()
 	if(!i)
 	{return 1;}
 	EM7028_WriteOneReg(HRS_CFG,0x00);				
-	//HRS1_EN, HRS2_dis
-	//Heart Beat Measurement is enabled with LED1 turned on and only Red Light Sensor and IR sensor enabled. 
-	//When LED1 turned on, the result stores to HRS_DATA0;
+	// 启用 HRS1，禁用 HRS2
+	// 启用心率测量，点亮 LED1，仅启用红光和红外传感器。
+	// LED1 点亮时，测量结果存入 HRS_DATA0。
 	EM7028_WriteOneReg(HRS2_DATA_OFFSET, 0x00);
-	//0 offset
+	// 偏移量为 0
 	EM7028_WriteOneReg(HRS2_GAIN_CTRL, 0x7f);		
-	//HRS2 GAIN = 1
+	// HRS2 增益为 1
 	EM7028_WriteOneReg(HRS1_CTRL, 0x47);
-	//HRS1 GAIN =1, HRS1 RANGE =8, HRS1 FREQ = 2.62144MHz (1.5625ms), HRS1 RES = 16 bits, HRS1 mode
+	// HRS1 增益为 1，量程为 8，频率为 2.62144 MHz（1.5625 ms），分辨率为 16 位，HRS1 模式
 	EM7028_WriteOneReg(INT_CTRL, 0x00);
-	//LED programmed current = 2.5mA
+	// LED 设定电流为 2.5 mA
 	return 0;
 }
 

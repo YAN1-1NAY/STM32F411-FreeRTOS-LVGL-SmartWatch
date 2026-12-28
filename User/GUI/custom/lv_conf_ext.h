@@ -8,9 +8,9 @@
 */
 
 /*
- * lv_conf_ext.h for custom lvconf file.
- * Created on: Feb 8, 2023
- * example :
+ * lv_conf_ext.h：自定义 LVGL 配置。
+ * 创建日期：2023 年 2 月 8 日
+ * 示例：
  *	#undef LV_FONT_FMT_TXT_LARGE
  *  #define LV_FONT_FMT_TXT_LARGE 1
  */
@@ -19,22 +19,22 @@
 #define LV_CONF_EXT_H
 
 
-/* common code  begin  */
+/* 公共代码开始 */
 
 
-/* common code end */
+/* 公共代码结束 */
 
 
 #if LV_USE_GUIDER_SIMULATOR
-/* code for simulator begin  */
+/* 模拟器代码开始 */
 
 
-/* code for simulator end */
+/* 模拟器代码结束 */
 #else
-/* code for board begin */
+/* 开发板代码开始 */
 
 
-/* code for board end */	
+/* 开发板代码结束 */	
 #endif
 
 

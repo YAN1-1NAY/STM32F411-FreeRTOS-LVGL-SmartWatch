@@ -13,18 +13,10 @@ iic_bus_t LSM303_bus =
 	.IIC_SCL_PIN  = GPIO_PIN_14,
 };
 
-/************************************************************************************************************************
-NOTICE:	the LSM303 can not use mutiple read!
-
-*************************************************************************************************************************/
+/* 注意：本驱动不使用 LSM303 连续多字节读取。 */
 
 
-/*************************************************************************************************************************
-*function  	:	LSM303_ReadOneReg()
-*paraments	: RegAddr
-*return     :	data readed
-*detail     :	
-*************************************************************************************************************************/
+/* 读取单个寄存器，返回寄存器数据。 */
 unsigned char LSM303_ReadOneReg(unsigned char RegAddr)
 {
 	unsigned char dat;
@@ -33,12 +25,7 @@ unsigned char LSM303_ReadOneReg(unsigned char RegAddr)
 	return dat;
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303_ReadMultiReg()
-*paraments	: RegAddr, Regnumber, Databuff
-*return     :	multiple datas readed
-*detail     :	can't use real continue read, we tested the LSM303 is not allowed, so we have to use multiple ReadOneReg
-*************************************************************************************************************************/
+/* 逐个读取 RegNum 个寄存器到 DataBuff，不使用连续读取。 */
 void LSM303_ReadMultiReg(unsigned char RegAddr, unsigned char RegNum, unsigned char DataBuff[])
 {
 	unsigned char i;
@@ -50,12 +37,7 @@ void LSM303_ReadMultiReg(unsigned char RegAddr, unsigned char RegNum, unsigned c
 	}
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303_Temp_ReadOneReg()
-*paraments	: RegAddr
-*return     : data readed
-*detail     :	it's for temperature data read
-*************************************************************************************************************************/
+/* 读取温度寄存器，返回寄存器数据。 */
 unsigned char LSM303_Temp_ReadOneReg(unsigned char RegAddr)
 {
 	unsigned char dat;
@@ -63,24 +45,14 @@ unsigned char LSM303_Temp_ReadOneReg(unsigned char RegAddr)
 	return dat;
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303_WriteOneReg()
-*paraments	: RegAddr, data
-*return     : None
-*detail     :	
-*************************************************************************************************************************/
+/* 向指定寄存器 RegAddr 写入 dat。 */
 void LSM303_WriteOneReg(unsigned char RegAddr, unsigned char dat)
 {
 	unsigned char SlaveAddr = (RegAddr>0x19)?LSM303_SlaveAddr_A:LSM303_SlaveAddr_M;
 	IIC_Write_One_Byte(&LSM303_bus, SlaveAddr,RegAddr,dat);
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303DLH_Init()
-*paraments	: None
-*return     : succeed or not
-*detail     :	the defalt CTRL_REG4 value is 0x00. FS[5:4], 00: ��2 g, 01: ��4 g, 10: ��8 g, 11: ��16 g
-*************************************************************************************************************************/
+/* 初始化 LSM303DLH。CTRL_REG4 默认 0x00，FS[5:4] 对应 ±2g、±4g、±8g、±16g。 */
 unsigned char LSM303DLH_Init()
 {
 	unsigned char temp;
@@ -91,11 +63,11 @@ unsigned char LSM303DLH_Init()
 	
 	for(retry = 0;retry < 3;retry ++)
 	{
-		LSM303_WriteOneReg(LSM303_CTRL_REG4_A, 0x10);		//full scale: +-4g
+		LSM303_WriteOneReg(LSM303_CTRL_REG4_A, 0x10);		// 满量程：±4g
 		Delayms(1);
-		LSM303_WriteOneReg(LSM303_CTRL_REG1_A, 0x2F);		//low power mode, 10Hz�ٶ�
+		LSM303_WriteOneReg(LSM303_CTRL_REG1_A, 0x2F);		//低功耗模式，频率 10 Hz
 		Delayms(1);															
-		temp = LSM303_ReadOneReg(LSM303_CTRL_REG1_A);		//��ȡ0x20�Ĵ�����Ĭ��ֵΪ0x07
+		temp = LSM303_ReadOneReg(LSM303_CTRL_REG1_A);		//读取0x20寄存器，默认值为0x07
 		if(temp != 0x2F)	
 		{
 			Delayms(10);	
@@ -109,11 +81,11 @@ unsigned char LSM303DLH_Init()
 	Delayms(1);									
 	for(retry = 0;retry < 3;retry ++)
 	{
-		LSM303_WriteOneReg(LSM303_CRA_REG_M, 0x10);		//�ų�������15Hz,��������;�ر��¶ȼ�
+		LSM303_WriteOneReg(LSM303_CRA_REG_M, 0x10);		//磁场传感器15Hz,正常测量;关闭温度计
 		Delayms(1);		
-		LSM303_WriteOneReg(LSM303_CRB_REG_M, 0x80);		//�ų�������gainĬ��Ϊ0x80: +-4.0Gauss, 450LBS/Gauss for XY, 400LBS/Gauss for Z
+		LSM303_WriteOneReg(LSM303_CRB_REG_M, 0x80);		//磁场传感器增益默认 0x80：±4.0 Gauss，XY 轴 450 LSB/Gauss，Z 轴 400 LSB/Gauss
 		Delayms(1);	
-		LSM303_WriteOneReg(LSM303_MR_REG_M, 0x00);		//�ų�����������ת��ģʽ
+		LSM303_WriteOneReg(LSM303_MR_REG_M, 0x00);		//磁场传感器连续转换模式
 		Delayms(1);										
 		temp = LSM303_ReadOneReg(LSM303_MR_REG_M);		
 		if(temp != 0)	
@@ -129,36 +101,21 @@ unsigned char LSM303DLH_Init()
 	return 0;
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303DLH_Sleep()
-*paraments	: None
-*return     : None
-*detail     :	
-*************************************************************************************************************************/
+/* 进入休眠模式。 */
 void LSM303DLH_Sleep()
 {
 	LSM303_WriteOneReg(LSM303_MR_REG_M,0x03);
 	LSM303_WriteOneReg(LSM303_CTRL_REG1_A,0x0f);		
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303DLH_Wakeup()
-*paraments	: None
-*return     : None
-*detail     :	
-*************************************************************************************************************************/
+/* 唤醒传感器。 */
 void LSM303DLH_Wakeup()
 {
-	LSM303_WriteOneReg(LSM303_MR_REG_M,0x00);//�ų�����������ת��ģʽ
-	LSM303_WriteOneReg(LSM303_CTRL_REG1_A,0x2f);//low power mode, 10Hz�ٶ�	
+	LSM303_WriteOneReg(LSM303_MR_REG_M,0x00);//磁场传感器连续转换模式
+	LSM303_WriteOneReg(LSM303_CTRL_REG1_A,0x2f);//低功耗模式，频率 10 Hz	
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303_ReadAcceleration()
-*paraments	: int16_t *Xa, int16_t *Ya, int16_t *Z
-*return     : None
-*detail     :	to read the Acceleration data, but the real Acceleration should be divided by the unit(n LSB/A) 
-*************************************************************************************************************************/
+/* 读取三轴加速度原始值，实际加速度需按灵敏度换算。 */
 void LSM303_ReadAcceleration(int16_t *Xa, int16_t *Ya, int16_t *Za)
 {
 	uint8_t buff[6];
@@ -181,12 +138,7 @@ void LSM303_ReadAcceleration(int16_t *Xa, int16_t *Ya, int16_t *Za)
 	*Za = temp;
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303_ReadMagnetic()
-*paraments	: int16_t *Xm, int16_t *Ym, int16_t *Zm
-*return     : None
-*detail     :	to read the Magnetic data, but the real Magnetic should be divided by the unit(n LSB/M) 
-*************************************************************************************************************************/
+/* 读取三轴磁场原始值，实际磁场强度需按灵敏度换算。 */
 void LSM303_ReadMagnetic(int16_t *Xm, int16_t *Ym, int16_t *Zm)
 {
 	uint8_t buff[6];
@@ -209,13 +161,7 @@ void LSM303_ReadMagnetic(int16_t *Xm, int16_t *Ym, int16_t *Zm)
 	*Ym = temp;
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303_ReadTemperature()
-*paraments	: int16_t *Temp
-*return     : None
-*detail     :	to read the Temperature data, 
-							the real Temperature already be divided by 8(8 LSB/deg)(not guaranteed, as the datasheet said) 
-*************************************************************************************************************************/
+/* 读取温度数据，按 8 LSB/℃ 换算（精度以数据手册为准）。 */
 void LSM303_ReadTemperature(int16_t *Temp)
 {
 	uint8_t buff[2];
@@ -225,27 +171,22 @@ void LSM303_ReadTemperature(int16_t *Temp)
 	temp <<= 8;
 	temp |= buff[1];
 	temp >>= 4;
-	*Temp = temp / 3 + 0.5;//8 LSB/deg
+	*Temp = temp / 3 + 0.5;// 温度灵敏度：8 LSB/℃
 }
 
-/*************************************************************************************************************************
-*function  	:	LSM303DLH_CalculationZAxisAngle()
-*paraments	: int16_t Xa, int16_t Ya, int16_t Za
-*return     : ZAxisAngle
-*detail     :	
-*************************************************************************************************************************/
+/* 根据三轴加速度计算 Z 轴角度。 */
 int LSM303DLH_CalculationZAxisAngle(int16_t Xa, int16_t Ya, int16_t Za)
 {
 	double A;
 	float fx,fy,fz;
 	
-	A = sqrt((int)Xa*Xa + (int)Ya*Ya + (int)Za*Za);	//����Ǽ��ٶȵ�ʸ��ģ�� |A|=������(X*X+Y*Y+Z*Z)
+	A = sqrt((int)Xa*Xa + (int)Ya*Ya + (int)Za*Za);	//计算角加速度的矢量模长 |A|=根号下(X*X+Y*Y+Z*Z)
 	fx = Xa/A;
 	fy = Ya/A;
 	fz = Za/A;
 	
 	
-	//Z����
+	//Z方向
 	A = fx*fx+fy*fy;
 	A = sqrt(A);
 	A = (double)A/fz;
@@ -264,24 +205,19 @@ int LSM303DLH_CalculationZAxisAngle(int16_t Xa, int16_t Ya, int16_t Za)
 }
  
  
-/*************************************************************************************************************************
-*function  	:	LSM303DLH_CalculationZAxisAngle()
-*paraments	: int16_t Xa, int16_t Ya, int16_t Za
-*return     : XAxisAngle
-*detail     :	
-*************************************************************************************************************************/
+/* 根据三轴加速度计算 X 轴角度。 */
 int LSM303DLH_CalculationXAxisAngle(int16_t Xa, int16_t Ya, int16_t Za)
 {
 	double A;
 	float fx,fy,fz;
 	
-	A = sqrt((int)Xa*Xa + (int)Ya*Ya + (int)Za*Za);	//����Ǽ��ٶȵ�ʸ��ģ�� |A|=������(X*X+Y*Y+Z*Z)
+	A = sqrt((int)Xa*Xa + (int)Ya*Ya + (int)Za*Za);	//计算角加速度的矢量模长 |A|=根号下(X*X+Y*Y+Z*Z)
 	fx = Xa/A;
 	fy = Ya/A;
 	fz = Za/A;
 	
 	
-	//X����
+	//X方向
 	A = fz*fz+fy*fy;
 	A = sqrt(A);
 	
@@ -290,22 +226,17 @@ int LSM303DLH_CalculationXAxisAngle(int16_t Xa, int16_t Ya, int16_t Za)
 	A = A*180/PI;
 	if(A < 0)
 	{
-		A += 90; //����Ϊ��
+		A += 90; //向上为正
 	}
 	else
 	{
 		A = 90-A;
-		A = 0-A; //����Ϊ��
+		A = 0-A; //向下为负
 	}
 	return A*100;
 }
 
-/*************************************************************************************************************************
-*function  	:	Azimuth_Calculate()
-*paraments	: int16_t Xa, int16_t Ya, int16_t Za, int16_t Xm, int16_t Ym, int16_t Zm
-*return     : Azimuth
-*detail     :	to Calculate the Azimuth to find the direction
-*************************************************************************************************************************/
+/* 根据加速度和磁场数据计算方位角。 */
 float Azimuth_Calculate(int16_t Xa, int16_t Ya, int16_t Za, int16_t Xm, int16_t Ym, int16_t Zm)
 {
 	float pitch, roll, Hy, Hx, Azimuth; 

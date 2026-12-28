@@ -36,7 +36,7 @@ int32_t Get_Traw()
 	Traw = Traw << 8 | buff[1];
 	Traw = Traw << 8 | buff[0];
 	if(Traw & (1<<23))
-	{Traw |= 0xFF000000;}//24 bit 2��s complement numbers
+	{Traw |= 0xFF000000;}// 24 位二进制补码
 	return Traw;
 }
 
@@ -51,7 +51,7 @@ int32_t Get_Praw()
 	Praw = Praw << 8 | buff[1];
 	Praw = Praw << 8 | buff[0];
 	if(Praw & (1<<23))
-	{Praw |= 0xFF000000;}//24 bit 2��s complement numbers
+	{Praw |= 0xFF000000;}// 24 位二进制补码
 	return Praw;
 }
 
@@ -171,11 +171,11 @@ uint8_t SPL_init()
 	SPL_CLK_ENABLE;
 	IICInit(&SPL_bus);
 	
-	SPL_WriteOneReg(SPL_PRS_CFG, 0x01);		// Pressure 2x oversampling
+	SPL_WriteOneReg(SPL_PRS_CFG, 0x01);		// 气压测量：2 倍过采样
 
-	SPL_WriteOneReg(SPL_TMP_CFG, 0x80);		// External Temperature 1x oversampling
+	SPL_WriteOneReg(SPL_TMP_CFG, 0x80);		// 外部温度测量：1 倍过采样
 
-	SPL_WriteOneReg(SPL_MEAS_CFG, 0x07);	// continuous pressure and temperature measurement
+	SPL_WriteOneReg(SPL_MEAS_CFG, 0x07);	// 连续测量气压和温度
 
 	SPL_WriteOneReg(SPL_CFG_REG, 0x00);		//   
 	
@@ -190,20 +190,20 @@ uint8_t SPL_init()
 	c10 = get_c10();
 	
 	if(SPL_ReadOneReg(SPL_PRS_CFG)!=0x01 || SPL_ReadOneReg(SPL_CFG_REG)!=0x00)
-	{return 1;}//ERRO
+	{return 1;}// 失败
 	else 
-	{return 0;}//SUCCESS
+	{return 0;}// 成功
 }
 
 void SPL_Sleep()
 {
-	SPL_WriteOneReg(SPL_MEAS_CFG, 0x00);	// standby
-	//SPL_WriteOneReg(SPL_RESET_REG,0x09);//reset
+	SPL_WriteOneReg(SPL_MEAS_CFG, 0x00);	// 待机模式
+	//SPL_WriteOneReg(SPL_RESET_REG,0x09);// 复位
 }
 	
 void SPL_Wakeup()
 {
-	SPL_WriteOneReg(SPL_MEAS_CFG, 0x07);	// continuous pressure and temperature measurement
+	SPL_WriteOneReg(SPL_MEAS_CFG, 0x07);	// 连续测量气压和温度
 	//SPL_init();
 }
 

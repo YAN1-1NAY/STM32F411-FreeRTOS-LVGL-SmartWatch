@@ -7,11 +7,11 @@ extern "C" {
 
 #include "main.h"
 
-//KEY1
+// 按键 1
 #define KEY1_PORT	GPIOA
 #define KEY1_PIN	GPIO_PIN_5
 #define KEY1 HAL_GPIO_ReadPin(KEY1_PORT,KEY1_PIN)
-//KEY_Wake
+// 唤醒按键
 #define KEY2_PORT	GPIOA
 #define KEY2_PIN	GPIO_PIN_4
 #define KEY2 HAL_GPIO_ReadPin(KEY2_PORT,KEY2_PIN)

@@ -17,7 +17,7 @@ extern "C" {
 
 void custom_init(lv_ui *ui);
 	
-//LightTime&OffTime
+// 亮屏与关屏时间
 extern const uint8_t ui_LTimeOptions[6];
 extern const uint8_t ui_OTimeOptions[6];
 extern uint8_t ui_LightTimeVale;
@@ -25,14 +25,14 @@ extern uint8_t ui_OffTimeVale;
 extern uint8_t ui_LightTimeSelected;
 extern uint8_t ui_OffTimeSelected;
 
-//Home
+// 主页
 extern uint8_t ui_Minute;
 extern uint8_t ui_Hour;
 extern uint8_t ui_Day;
 extern uint8_t ui_Month;
 extern uint8_t ui_WeedDayValue;
 extern uint8_t ui_LightSliderValue;
-//StopWatch
+// 秒表
 extern lv_timer_t * ui_StopWatchTimer;
 extern uint8_t ui_StopWatch_Flag;
 extern uint8_t ui_StopWatch_Min;

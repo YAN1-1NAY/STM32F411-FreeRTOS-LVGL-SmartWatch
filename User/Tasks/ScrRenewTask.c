@@ -3,17 +3,13 @@
 #include "main.h"
 #include "lvgl.h"
 
-//sensor
+// 传感器
 #include "LSM303.h"
 #include "em70x8.h"
 
 extern osMessageQueueId_t Key_MessageQueue;
 
-/**
-  * @brief  Screen renew task
-  * @param  argument: Not used
-  * @retval None
-  */
+/* 屏幕刷新任务。 */
 void ScrRenewTask(void *argument)
 {
 	uint8_t keystr = 0;
@@ -21,13 +17,13 @@ void ScrRenewTask(void *argument)
 	{
 		if(osMessageQueueGet(Key_MessageQueue,&keystr,NULL,0) == osOK)
 		{
-			//Key1����
+			// 按键 1 按下
 			if(keystr == 1)
 			{
 				Page_Back(&guider_ui);
 			}
 			
-			//Key2����
+			// 按键 2 按下
 			else if(keystr == 2)
 			{
 				Page_Back_Bottom(&guider_ui);

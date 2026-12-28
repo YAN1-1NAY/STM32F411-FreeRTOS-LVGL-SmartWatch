@@ -2,16 +2,16 @@
 #include "delay.h"
 
 
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
 
-//¶Ë¿ÚÉèÖÃ
+//ç«¯å£è®¾ç½®
 
 /**
-  * @brief SDAÏßÊäÈëÄ£Ê½ÅäÖÃ
-  * @param None
-  * @retval None
+  * @brief SDAçº¿è¾“å…¥æ¨¡å¼é…ç½®
+  * @param æ— 
+  * @retval æ— 
   */
 void SDA_Input_Mode(iic_bus_t *bus)
 {
@@ -26,9 +26,9 @@ void SDA_Input_Mode(iic_bus_t *bus)
 }
 
 /**
-  * @brief SDAÏßÊä³öÄ£Ê½ÅäÖÃ
-  * @param None
-  * @retval None
+  * @brief SDAçº¿è¾“å‡ºæ¨¡å¼é…ç½®
+  * @param æ— 
+  * @retval æ— 
   */
 void SDA_Output_Mode(iic_bus_t *bus)
 {
@@ -43,13 +43,13 @@ void SDA_Output_Mode(iic_bus_t *bus)
 }
 
 /**
-  * @brief SDAÏßÊä³öÒ»¸öÎ»
-  * @param val Êä³öµÄÊı¾İ
-  * @retval None
+  * @brief SDAçº¿è¾“å‡ºä¸€ä¸ªä½
+  * @param val è¾“å‡ºçš„æ•°æ®
+  * @retval æ— 
   */
 void SDA_Output(iic_bus_t *bus,uint16_t value)
 {
-	if(value) //²Ù×÷¼Ä´æÆ÷ÊµÏÖÖÃ¸ßµçÆ½
+	if(value) //æ“ä½œå¯„å­˜å™¨å®ç°ç½®é«˜ç”µå¹³
 	{
 		bus->IIC_SDA_PORT->BSRR |= bus->IIC_SDA_PIN;
 	}
@@ -60,9 +60,9 @@ void SDA_Output(iic_bus_t *bus,uint16_t value)
 }
 
 /**
-  * @brief SCLÏßÊä³öÒ»¸öÎ»
-  * @param val Êä³öµÄÊı¾İ
-  * @retval None
+  * @brief SCLçº¿è¾“å‡ºä¸€ä¸ªä½
+  * @param val è¾“å‡ºçš„æ•°æ®
+  * @retval æ— 
   */
 void SCL_Output(iic_bus_t *bus, uint16_t value)
 {
@@ -77,9 +77,9 @@ void SCL_Output(iic_bus_t *bus, uint16_t value)
 }
 
 /**
-  * @brief SDAÊäÈëÒ»Î»
-  * @param None
-  * @retval GPIO¶ÁÈëÒ»Î»
+  * @brief SDAè¾“å…¥ä¸€ä½
+  * @param æ— 
+  * @retval GPIOè¯»å…¥ä¸€ä½
   */
 uint8_t SDA_Input(iic_bus_t *bus)
 {
@@ -91,9 +91,9 @@ uint8_t SDA_Input(iic_bus_t *bus)
 }
 
 /**
-  * @brief ³õÊ¼»¯IIC¶Ë¿Ú
-  * @param None
-  * @retval None
+  * @brief åˆå§‹åŒ–IICç«¯å£
+  * @param æ— 
+  * @retval æ— 
   */
 void IICInit(iic_bus_t *bus)
 {
@@ -109,57 +109,57 @@ void IICInit(iic_bus_t *bus)
     HAL_GPIO_Init(bus->IIC_SCL_PORT, &GPIO_InitStructure);
 }
 
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
 
-//Í¨ĞÅĞ­Òé
+//é€šä¿¡åè®®
 /*
-	Á½ÌõÏßSDA,SCLÉÏÀ­Ä¬ÈÏ¸ßµçÆ½£¬¿ªÂ©Êä³öÄ£Ê½
-	µ«ÊÇSDA¿ÕÏĞ×´Ì¬Îª¸ßµçÆ½£¬SCL¿ÕÏĞ×´Ì¬ÎªµÍµçÆ½
+	ä¸¤æ¡çº¿SDA,SCLä¸Šæ‹‰é»˜è®¤é«˜ç”µå¹³ï¼Œå¼€æ¼è¾“å‡ºæ¨¡å¼
+	ä½†æ˜¯SDAç©ºé—²çŠ¶æ€ä¸ºé«˜ç”µå¹³ï¼ŒSCLç©ºé—²çŠ¶æ€ä¸ºä½ç”µå¹³
 
-	ÆğÊ¼ĞÅºÅ£ºÔÚSCLÎª¸ßÊ±À­µÍSDA
-	ÖÕÖ¹ĞÅºÅ£ºÔÚSCLÎª¸ßÊ±À­¸ßSDA
-	ĞÅºÅÖ¡×é³É£ºÆğÊ¼ + £¨7Î»µØÖ·+1Î»¶ÁĞ´£© + 1Î»Ó¦´ğ + 8Î»Êı¾İÖ¡ + 1Î»Ó¦´ğ ... ÖÕÖ¹
+	èµ·å§‹ä¿¡å·ï¼šåœ¨SCLä¸ºé«˜æ—¶æ‹‰ä½SDA
+	ç»ˆæ­¢ä¿¡å·ï¼šåœ¨SCLä¸ºé«˜æ—¶æ‹‰é«˜SDA
+	ä¿¡å·å¸§ç»„æˆï¼šèµ·å§‹ + ï¼ˆ7ä½åœ°å€+1ä½è¯»å†™ï¼‰ + 1ä½åº”ç­” + 8ä½æ•°æ®å¸§ + 1ä½åº”ç­” ... ç»ˆæ­¢
 
-	×ÜÏßÖÙ²Ã»úÖÆ£ºÓÉÓÚÏßÓëÌØĞÔ£¬
-				 Ö»ÒªÓĞÒ»¸öÎªµÍ£¬SDA»òSCL¶¼ÎªµÍ
-				 Ö»ÓĞÈ«²¿Îª¸ß£¬SDA»òSCL²ÅÎª¸ß
+	æ€»çº¿ä»²è£æœºåˆ¶ï¼šç”±äºçº¿ä¸ç‰¹æ€§ï¼Œ
+				 åªè¦æœ‰ä¸€ä¸ªä¸ºä½ï¼ŒSDAæˆ–SCLéƒ½ä¸ºä½
+				 åªæœ‰å…¨éƒ¨ä¸ºé«˜ï¼ŒSDAæˆ–SCLæ‰ä¸ºé«˜
 */
  
 
 /**
-  * @brief IICÆğÊ¼ĞÅºÅ
-  * @param None
-  * @retval None
+  * @brief IICèµ·å§‹ä¿¡å·
+  * @param æ— 
+  * @retval æ— 
   */
 void IICStart(iic_bus_t *bus)
 {
 	SDA_Output(bus,1);
-	delay_us(2); //ÏÈ±£Ö¤SDAÏÈÎª¸ß
+	delay_us(2); //å…ˆä¿è¯SDAå…ˆä¸ºé«˜
 	SCL_Output(bus,1);
-	delay_us(0); //ÔÙÈ·±£À­¸ßSCL
+	delay_us(0); //å†ç¡®ä¿æ‹‰é«˜SCL
 	
-	SDA_Output(bus,0);  //ÔÚSCLÎª¸ßÊ±À­¸ßSDA
+	SDA_Output(bus,0);  //åœ¨SCLä¸ºé«˜æ—¶æ‹‰é«˜SDA
 	delay_us(1);
-	SCL_Output(bus,0);  //ÊÍ·ÅSCL
+	SCL_Output(bus,0);  //é‡Šæ”¾SCL
 	delay_us(1);
 }
 
 /**
-  * @brief IIC½áÊøĞÅºÅ
-  * @param None
-  * @retval None
+  * @brief IICç»“æŸä¿¡å·
+  * @param æ— 
+  * @retval æ— 
   */
 void IICStop(iic_bus_t *bus)
 {
-	//ÏÈÔÚSCLµÍµçÆ½Ê±À­µÍSDA
+	//å…ˆåœ¨SCLä½ç”µå¹³æ—¶æ‹‰ä½SDA
 	SCL_Output(bus,0);
 	delay_us(2);
 	SDA_Output(bus,0);
 	delay_us(1);
 	
-	//ÔÚSCLÎª¸ßµçÆ½Ê±À­¸ßSDA£¬ÖÕÖ¹ĞÅºÅ
+	//åœ¨SCLä¸ºé«˜ç”µå¹³æ—¶æ‹‰é«˜SDAï¼Œç»ˆæ­¢ä¿¡å·
 	SCL_Output(bus,1);
 	delay_us(1);
 	SDA_Output(bus,1);
@@ -167,22 +167,22 @@ void IICStop(iic_bus_t *bus)
 }
 
 /**
-  * @brief IICµÈ´ıÈ·ÈÏĞÅºÅ
-  * @param None
-  * @retval ERROR -- Ó¦´ğ³¬Ê±; SUCCESS --Ó¦´ğ³É¹¦
+  * @brief IICç­‰å¾…ç¡®è®¤ä¿¡å·
+  * @param æ— 
+  * @retval ERROR -- åº”ç­”è¶…æ—¶; SUCCESS --åº”ç­”æˆåŠŸ
   */
 unsigned char IICWaitAck(iic_bus_t *bus)
 {
 	unsigned short cErrTime = 5;
-	SDA_Input_Mode(bus);  //ÅäÖÃÎªÊäÈëÄ£Ê½£¬µÈ´ı´Ó»úÀ­µÍSDA£¬SDAÄ¬ÈÏÎª¸ß
+	SDA_Input_Mode(bus);  //é…ç½®ä¸ºè¾“å…¥æ¨¡å¼ï¼Œç­‰å¾…ä»æœºæ‹‰ä½SDAï¼ŒSDAé»˜è®¤ä¸ºé«˜
 	SCL_Output(bus,1);
 	
-	while(SDA_Input(bus))  //µÈ´ıÀ­µÍSDA
+	while(SDA_Input(bus))  //ç­‰å¾…æ‹‰ä½SDA
 	{
 		cErrTime--;
 		delay_us(1);
 		
-		if(0 == cErrTime) //µÈ´ıÊ±¼ä³¬¹ı5us²»À­µÍ£¬ÔòÓ¦´ğ³¬Ê±
+		if(0 == cErrTime) //ç­‰å¾…æ—¶é—´è¶…è¿‡5usä¸æ‹‰ä½ï¼Œåˆ™åº”ç­”è¶…æ—¶
 		{
 			SDA_Output_Mode(bus);
 			IICStop(bus);
@@ -191,72 +191,72 @@ unsigned char IICWaitAck(iic_bus_t *bus)
 		
 	}
 	
-	SDA_Output_Mode(bus); //5usÄÚÀ­µÍ£¬Ó¦´ğ³É¹¦
-	SCL_Output(bus,0);  //À­µÍSCL
+	SDA_Output_Mode(bus); //5uså†…æ‹‰ä½ï¼Œåº”ç­”æˆåŠŸ
+	SCL_Output(bus,0);  //æ‹‰ä½SCL
 	delay_us(2);
 	
 	return SUCCESS;
 }
 
 /**
-  * @brief IIC·¢ËÍÈ·ÈÏĞÅºÅ
-  * @param None
-  * @retval None
+  * @brief IICå‘é€ç¡®è®¤ä¿¡å·
+  * @param æ— 
+  * @retval æ— 
   */
 void IICSendAck(iic_bus_t *bus)
 {
-	SDA_Output(bus,0); //ÏÈ×ª»»Êı¾İ,À­µÍÓ¦´ğ
+	SDA_Output(bus,0); //å…ˆè½¬æ¢æ•°æ®,æ‹‰ä½åº”ç­”
 	delay_us(1);
-	SCL_Output(bus,1); //ÔÙÀ­¸ßSCL£¬·¢ËÍÊı¾İ
+	SCL_Output(bus,1); //å†æ‹‰é«˜SCLï¼Œå‘é€æ•°æ®
 	delay_us(0);
-	SCL_Output(bus,0); //»Ö¸´¿ÕÏĞ×´Ì¬
+	SCL_Output(bus,0); //æ¢å¤ç©ºé—²çŠ¶æ€
 	delay_us(1);
 }
 
 /**
-  * @brief IIC·¢ËÍ·ÇÈ·ÈÏĞÅºÅ
-  * @param None
-  * @retval None
+  * @brief IICå‘é€éç¡®è®¤ä¿¡å·
+  * @param æ— 
+  * @retval æ— 
   */
 void IICSendNotAck(iic_bus_t *bus)
 {
-	SDA_Output(bus,1); //ÏÈ×ª»»Êı¾İ£¬À­¸ß²»Ó¦´ğ
+	SDA_Output(bus,1); //å…ˆè½¬æ¢æ•°æ®ï¼Œæ‹‰é«˜ä¸åº”ç­”
 	delay_us(1);
-	SCL_Output(bus,1); //ÔÙÀ­¸ßSCL£¬·¢ËÍÊı¾İ
+	SCL_Output(bus,1); //å†æ‹‰é«˜SCLï¼Œå‘é€æ•°æ®
 	delay_us(0);
-	SCL_Output(bus,0); //»Ö¸´¿ÕÏĞ×´Ì¬
+	SCL_Output(bus,0); //æ¢å¤ç©ºé—²çŠ¶æ€
 	delay_us(1);
 }
 
 /**
-  * @brief IIC·¢ËÍÒ»¸ö×Ö½Ú
-  * @param cSendByte ĞèÒª·¢ËÍµÄ×Ö½Ú
-  * @retval None
+  * @brief IICå‘é€ä¸€ä¸ªå­—èŠ‚
+  * @param cSendByte éœ€è¦å‘é€çš„å­—èŠ‚
+  * @retval æ— 
   */
 void IICSendByte(iic_bus_t *bus,unsigned char cSendByte)
 {
 	unsigned char i = 8;
 	while(i--)
 	{
-		SCL_Output(bus,0); //È·±£SCL¿ÕÏĞ
+		SCL_Output(bus,0); //ç¡®ä¿SCLç©ºé—²
 		delay_us(2);
-		SDA_Output(bus,cSendByte &0x80); //cSendByte & 1000 0000È¡×î¸ßÎ»
+		SDA_Output(bus,cSendByte &0x80); //cSendByte & 1000 0000å–æœ€é«˜ä½
 		delay_us(1);
 		
-		cSendByte <<= 1; //½«cSendByte×óÒÆÒ»Î»£¬¸ßÎ»ÏÈĞĞ
+		cSendByte <<= 1; //å°†cSendByteå·¦ç§»ä¸€ä½ï¼Œé«˜ä½å…ˆè¡Œ
 		delay_us(1);
-		SCL_Output(bus,1); //×ª»»Íê×´Ì¬ºó·¢ËÍ
+		SCL_Output(bus,1); //è½¬æ¢å®ŒçŠ¶æ€åå‘é€
 		delay_us(1);
 	}
 	
-	SCL_Output(bus,0);  //»Ö¸´¿ÕÏĞ
+	SCL_Output(bus,0);  //æ¢å¤ç©ºé—²
 	delay_us(2);
 }
 
 /**
-  * @brief IIC½ÓÊÕÒ»¸ö×Ö½Ú
-  * @param None
-  * @retval ½ÓÊÕµ½µÄ×Ö½Ú
+  * @brief IICæ¥æ”¶ä¸€ä¸ªå­—èŠ‚
+  * @param æ— 
+  * @retval æ¥æ”¶åˆ°çš„å­—èŠ‚
   */
 unsigned char IICReceiveByte(iic_bus_t *bus)
 {
@@ -264,63 +264,63 @@ unsigned char IICReceiveByte(iic_bus_t *bus)
 	unsigned char cR_Byte = 0;
 	SDA_Input_Mode(bus);
 	
-	while(i--)  //¶ÁÈ¡°ËÎ»
+	while(i--)  //è¯»å–å…«ä½
 	{
-		cR_Byte <<= 1; //×óÒÆÒ»Î»£¬ÈÃ½ÓÊÕµÄÊı¾İ´ÓÓÒÍù×óÀÛ»ı
-		SCL_Output(bus,0);  //È·±£¿ÕÏĞ
+		cR_Byte <<= 1; //å·¦ç§»ä¸€ä½ï¼Œè®©æ¥æ”¶çš„æ•°æ®ä»å³å¾€å·¦ç´¯ç§¯
+		SCL_Output(bus,0);  //ç¡®ä¿ç©ºé—²
 		delay_us(2);
 		
-		SCL_Output(bus,1); //´Ó»ú½«ÔÚ´ËÊ±Ğ´ÈëSDA
+		SCL_Output(bus,1); //ä»æœºå°†åœ¨æ­¤æ—¶å†™å…¥SDA
 		delay_us(1);
 		
-		if(SDA_Input(bus))  //ÅĞ¶Ï´Ó»úĞ´ÈëÊı¾İ
+		if(SDA_Input(bus))  //åˆ¤æ–­ä»æœºå†™å…¥æ•°æ®
 		{
-			cR_Byte |= 0x01;  //Èç¹ûÎª1£¬Ôò×îÓÒ±ßµÄÎªĞ´1
+			cR_Byte |= 0x01;  //å¦‚æœä¸º1ï¼Œåˆ™æœ€å³è¾¹çš„ä¸ºå†™1
 		}
 	}
 	
-	SCL_Output(bus,0); //¶ÁÈ¡Íê³É£¬»Ö¸´¿ÕÏĞ
-	SDA_Output_Mode(bus);  //»Ö¸´Êä³ö
+	SCL_Output(bus,0); //è¯»å–å®Œæˆï¼Œæ¢å¤ç©ºé—²
+	SDA_Output_Mode(bus);  //æ¢å¤è¾“å‡º
 	
 	return cR_Byte;
 }
 
 
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
-//----------------------------------------------------------------·Ö¸îÏß----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
+//----------------------------------------------------------------åˆ†å‰²çº¿----------------------------------------------------------------
 
-//Í¨ĞÅÊ±Ğò
+//é€šä¿¡æ—¶åº
 /*
-	°üÀ¨£º
-		¶ÁĞ´Ä³¸ö´Ó»úµÄÄ³¸ö¼Ä´æÆ÷µÄµ¥¸ö×Ö½ÚÊı¾İ
-		¶ÁĞ´Ä³¸ö´Ó»úµÄÄ³¸ö¼Ä´æÆ÷µÄ¶à¸ö×Ö½ÚÊı¾İ
+	åŒ…æ‹¬ï¼š
+		è¯»å†™æŸä¸ªä»æœºçš„æŸä¸ªå¯„å­˜å™¨çš„å•ä¸ªå­—èŠ‚æ•°æ®
+		è¯»å†™æŸä¸ªä»æœºçš„æŸä¸ªå¯„å­˜å™¨çš„å¤šä¸ªå­—èŠ‚æ•°æ®
 */
 
 /**
-  * @brief IICÊ±ĞòÏò´Ó»úÄ³¸ö¼Ä´æÆ÷Ğ´ÈëÒ»¸ö×Ö½Ú
-  * @param address -> 7Îª´Ó»úµØÖ·
-		   reg   -> ´ıĞ´ÈëµÄ¼Ä´æÆ÷
-		   data  -> ´ıĞ´ÈëµÄÊı¾İ
-  * @retval 0 -> ·¢ËÍ³É¹¦
-			1 -> ·¢ËÍÊ§°Ü
+  * @brief IICæ—¶åºå‘ä»æœºæŸä¸ªå¯„å­˜å™¨å†™å…¥ä¸€ä¸ªå­—èŠ‚
+  * @param address -> 7ä¸ºä»æœºåœ°å€
+		   reg   -> å¾…å†™å…¥çš„å¯„å­˜å™¨
+		   data  -> å¾…å†™å…¥çš„æ•°æ®
+  * @retval 0 -> å‘é€æˆåŠŸ
+			1 -> å‘é€å¤±è´¥
   */
 uint8_t IIC_Write_One_Byte(iic_bus_t *bus, uint8_t address,uint8_t reg,uint8_t data)
 {
-	//ÕÒ´Ó»ú
+	//æ‰¾ä»æœº
 	IICStart(bus);  
-	IICSendByte(bus,address<<1);	 //7Î»´Ó»úµØÖ· + 0£¨Ğ´²Ù×÷£©   
-	if(IICWaitAck(bus))	//µÈ´ı´Ó»úÓ¦´ğ
+	IICSendByte(bus,address<<1);	 //7ä½ä»æœºåœ°å€ + 0ï¼ˆå†™æ“ä½œï¼‰   
+	if(IICWaitAck(bus))	//ç­‰å¾…ä»æœºåº”ç­”
 	{
 		IICStop(bus);		 
 		return 1;		
 	}
 	
-	//ËÍ¼Ä´æÆ÷µØÖ·
+	//é€å¯„å­˜å™¨åœ°å€
 	IICSendByte(bus,reg);
 	IICWaitAck(bus);
 	
-	//·¢Êı¾İ
+	//å‘æ•°æ®
 	IICSendByte(bus,data);     						   
 	IICWaitAck(bus);  		    	   
 	IICStop(bus);
@@ -329,19 +329,19 @@ uint8_t IIC_Write_One_Byte(iic_bus_t *bus, uint8_t address,uint8_t reg,uint8_t d
 }
 
 /**
-  * @brief IICÊ±ĞòÏò´Ó»úÄ³¸ö¼Ä´æÆ÷Ğ´Èë¶à¸ö×Ö½Ú
-  * @param address -> 7Îª´Ó»úµØÖ·
-		   reg   -> ´ıĞ´ÈëµÄ¼Ä´æÆ÷
-		   length -> ´ı·¢ËÍÊı¾İ³¤¶È,µ¥Î»Byte
-		   buf[]  -> ´ı·¢ËÍÊı¾İ»º³åÇø
-  * @retval 0 -> ·¢ËÍ³É¹¦
-			1 -> ·¢ËÍÊ§°Ü
+  * @brief IICæ—¶åºå‘ä»æœºæŸä¸ªå¯„å­˜å™¨å†™å…¥å¤šä¸ªå­—èŠ‚
+  * @param address -> 7ä¸ºä»æœºåœ°å€
+		   reg   -> å¾…å†™å…¥çš„å¯„å­˜å™¨
+		   length -> å¾…å‘é€æ•°æ®é•¿åº¦,å•ä½Byte
+		   buf[]  -> å¾…å‘é€æ•°æ®ç¼“å†²åŒº
+  * @retval 0 -> å‘é€æˆåŠŸ
+			1 -> å‘é€å¤±è´¥
   */
 uint8_t IIC_Write_Multi_Byte(iic_bus_t *bus, uint8_t address,uint8_t reg,uint8_t length,uint8_t buff[])
 {			
 	unsigned char i; 	
 	
-	//ÕÒ´Ó»ú
+	//æ‰¾ä»æœº
 	IICStart(bus);  
 	IICSendByte(bus,address<<1);	    
 	if(IICWaitAck(bus))
@@ -350,11 +350,11 @@ uint8_t IIC_Write_Multi_Byte(iic_bus_t *bus, uint8_t address,uint8_t reg,uint8_t
 		return 1;
 	}
 	
-	//ËÍ¼Ä´æÆ÷µØÖ·
+	//é€å¯„å­˜å™¨åœ°å€
 	IICSendByte(bus,reg);
 	IICWaitAck(bus);
 
-	//·¢¶à¸öÊı¾İ
+	//å‘å¤šä¸ªæ•°æ®
 	for(i=0;i<length;i++)
 	{
 		IICSendByte(bus,buff[i]);     						   
@@ -366,44 +366,44 @@ uint8_t IIC_Write_Multi_Byte(iic_bus_t *bus, uint8_t address,uint8_t reg,uint8_t
 }
 
 /**
-  * @brief IICÊ±Ğò´Ó´Ó»úÄ³¸ö¼Ä´æÆ÷¶ÁÈëÒ»¸ö×Ö½Ú
-  * @param address -> 7Îª´Ó»úµØÖ·
-		   reg   -> ´ıĞ´ÈëµÄ¼Ä´æÆ÷
-  * @retval data  -> ¶ÁÈ¡³öµÄÊı¾İ
+  * @brief IICæ—¶åºä»ä»æœºæŸä¸ªå¯„å­˜å™¨è¯»å…¥ä¸€ä¸ªå­—èŠ‚
+  * @param address -> 7ä¸ºä»æœºåœ°å€
+		   reg   -> å¾…å†™å…¥çš„å¯„å­˜å™¨
+  * @retval data  -> è¯»å–å‡ºçš„æ•°æ®
   */
 unsigned char IIC_Read_One_Byte(iic_bus_t *bus, uint8_t address,uint8_t reg)
 {
 	unsigned char data;
-	//ÕÒ´Ó»ú
+	//æ‰¾ä»æœº
 	IICStart(bus);
 	IICSendByte(bus,address<<1);
 	IICWaitAck(bus);
-	//ÕÒ¼Ä´æÆ÷
+	//æ‰¾å¯„å­˜å™¨
 	IICSendByte(bus,reg);
 	IICWaitAck(bus);
 	
-	//ÕÒµ½Ö®ºó´ÓÕâ¸ö¼Ä´æÆ÷¿ªÊ¼¶Á
+	//æ‰¾åˆ°ä¹‹åä»è¿™ä¸ªå¯„å­˜å™¨å¼€å§‹è¯»
 	IICStart(bus);
-	IICSendByte(bus,(address<<1)+1); //¶Á²Ù×÷
+	IICSendByte(bus,(address<<1)+1); //è¯»æ“ä½œ
 	IICWaitAck(bus);
 	
-	data = IICReceiveByte(bus); //¶Áµ½dataÖĞ
-	IICSendNotAck(bus);  //¶ÁÍêÖ®ºó»Ø¸´²»Ó¦´ğ
+	data = IICReceiveByte(bus); //è¯»åˆ°dataä¸­
+	IICSendNotAck(bus);  //è¯»å®Œä¹‹åå›å¤ä¸åº”ç­”
 	IICStop(bus);
 	return data;
 }
 
 /**
-  * @brief IICÊ±ĞòÏò´Ó»úÄ³¸ö¼Ä´æÆ÷¶Á³ö¶à¸ö×Ö½Ú
-  * @param address -> 7Îª´Ó»úµØÖ·
-		   reg   -> ´ıĞ´ÈëµÄ¼Ä´æÆ÷
-		   length -> ´ı¶ÁÈ¡µÄÊı¾İ³¤¶È,µ¥Î»Byte
-  * @retval buf[]  -> ¶ÁÈ¡µ½µÄÊı¾İ»º³åÇø
+  * @brief IICæ—¶åºå‘ä»æœºæŸä¸ªå¯„å­˜å™¨è¯»å‡ºå¤šä¸ªå­—èŠ‚
+  * @param address -> 7ä¸ºä»æœºåœ°å€
+		   reg   -> å¾…å†™å…¥çš„å¯„å­˜å™¨
+		   length -> å¾…è¯»å–çš„æ•°æ®é•¿åº¦,å•ä½Byte
+  * @retval buf[]  -> è¯»å–åˆ°çš„æ•°æ®ç¼“å†²åŒº
   */
 uint8_t IIC_Read_Multi_Byte(iic_bus_t *bus, uint8_t address, uint8_t reg, uint8_t length, uint8_t buff[])
 {
 	unsigned char i;
-	//ÕÒ´Ó»úµÄÄ³¸ö¼Ä´æÆ÷
+	//æ‰¾ä»æœºçš„æŸä¸ªå¯„å­˜å™¨
 	IICStart(bus);
 	IICSendByte(bus,address<<1);
 	if(IICWaitAck(bus))
@@ -414,17 +414,17 @@ uint8_t IIC_Read_Multi_Byte(iic_bus_t *bus, uint8_t address, uint8_t reg, uint8_
 	IICSendByte(bus,reg);
 	IICWaitAck(bus);
 	
-	//ÕÒµ½¼Ä´æÆ÷ºó¿ªÊ¼¶Á
+	//æ‰¾åˆ°å¯„å­˜å™¨åå¼€å§‹è¯»
 	IICStart(bus);
 	IICSendByte(bus,(address<<1)+1);
 	IICWaitAck(bus);
 	for(i=0;i<length;i++)
 	{
-		buff[i] = IICReceiveByte(bus); //¶Áµ½length - 1×Ö½ÚµÄÊı¾İÊ±£¬¶¼»Ø¸´Ó¦´ğ
+		buff[i] = IICReceiveByte(bus); //è¯»åˆ°length - 1å­—èŠ‚çš„æ•°æ®æ—¶ï¼Œéƒ½å›å¤åº”ç­”
 		if(i<length-1)
 		{IICSendAck(bus);}
 	}
-	IICSendNotAck(bus); //¶Á×îºóÒ»¸ö×Ö½ÚµÄÊı¾İ£¬²»»Ø¸´
+	IICSendNotAck(bus); //è¯»æœ€åä¸€ä¸ªå­—èŠ‚çš„æ•°æ®ï¼Œä¸å›å¤
 	IICStop(bus);
 	return 0;
 }

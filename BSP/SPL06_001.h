@@ -3,23 +3,23 @@
 
 #include "MyI2C.h"
 
-//your own settings
-//see the table in the datasheet
+// 用户配置
+// 参见数据手册中的表格
 #define KT							524288.0		
 #define KP							1572864.0
 
 #define SPL_CHIP_ID					0X10
 #define SPL_CHIP_ADDRESS		0x76
-//register map
-//pressure data
+// 寄存器映射
+// 气压数据
 #define SPL_PRS_B2					0x00
 #define SPL_PRS_B1					0x01
 #define SPL_PRS_B0					0x02
-//temperature data
+// 温度数据
 #define SPL_TMP_B2					0x03
 #define SPL_TMP_B1					0x04
 #define SPL_TMP_B0					0x05
-//Config
+// 配置
 #define SPL_PRS_CFG					0x06
 #define SPL_TMP_CFG					0x07
 #define SPL_MEAS_CFG				0x08
@@ -29,7 +29,7 @@
 #define SPL_RESET_REG				0x0C
 //ID
 #define SPL_ID_REG					0x0D
-//Calibration Coefficients
+// 校准系数
 #define COEF_C0						0x10
 #define COEF_C0_C1				0x11
 #define COEF_C1						0x12
@@ -49,47 +49,47 @@
 #define COEF_C30_H				0x20
 #define COEF_C30_L				0x21
 
-//pressure config(6:4)
-#define PM_RATE1				0x00		//1   measurements pr sec
-#define PM_RATE2				0x01		//2   measurements pr sec
-#define PM_RATE3				0x02		//4   measurements pr sec
-#define PM_RATE4				0x03		//8   measurements pr sec
-#define PM_RATE5				0x04		//16  measurements pr sec
-#define PM_RATE6				0x05		//32  measurements pr sec
-#define PM_RATE7				0x06		//64  measurements pr sec
-#define PM_RATE8				0x07		//128 measurements pr sec
-//pressure config(3:0)
-//oversampling rate
-#define	PM_PRC1					0x00		//single
-#define	PM_PRC2					0x01		//2   times (low power) 
-#define	PM_PRC3					0x02		//4   times 
-#define	PM_PRC4					0x03		//8   times (standard)
-#define	PM_PRC5					0x04		//16  times	(need a bit shift in CFG_CFG)
-#define	PM_PRC6					0x05		//32  times	(need a bit shift in CFG_CFG)
-#define	PM_PRC7					0x06		//64  times	(high precision)(need a bit shift in CFG_CFG)
-#define	PM_PRC8					0x07		//128 times	(need a bit shift in CFG_CFG)
-//temperature config
-//extrenal or internal(7)
+// 气压测量频率配置（6:4）
+#define PM_RATE1				0x00		// 每秒 1 次测量
+#define PM_RATE2				0x01		// 每秒 2 次测量
+#define PM_RATE3				0x02		// 每秒 4 次测量
+#define PM_RATE4				0x03		// 每秒 8 次测量
+#define PM_RATE5				0x04		// 每秒 16 次测量
+#define PM_RATE6				0x05		// 每秒 32 次测量
+#define PM_RATE7				0x06		// 每秒 64 次测量
+#define PM_RATE8				0x07		// 每秒 128 次测量
+// 气压过采样配置（3:0）
+// 过采样倍率
+#define	PM_PRC1					0x00		// 单次采样
+#define	PM_PRC2					0x01		// 2 倍（低功耗）
+#define	PM_PRC3					0x02		// 4 倍
+#define	PM_PRC4					0x03		// 8 倍（标准）
+#define	PM_PRC5					0x04		// 16 倍（需在 CFG_CFG 中使能移位）
+#define	PM_PRC6					0x05		// 32 倍（需在 CFG_CFG 中使能移位）
+#define	PM_PRC7					0x06		// 64 倍（高精度，需在 CFG_CFG 中使能移位）
+#define	PM_PRC8					0x07		// 128 倍（需在 CFG_CFG 中使能移位）
+// 温度配置
+// 外部或内部温度源（位 7）
 #define TMP_EXT 0x01
 #define TMP_INT 0x00
-//Temperature measurement rate(6:4)
-#define TMP_RATE1				0x00		//1   measurements pr sec
-#define TMP_RATE2				0x01		//2   measurements pr sec
-#define TMP_RATE3				0x02		//4   measurements pr sec
-#define TMP_RATE4				0x03		//8   measurements pr sec
-#define TMP_RATE5				0x04		//16  measurements pr sec
-#define TMP_RATE6				0x05		//32  measurements pr sec
-#define TMP_RATE7				0x06		//64  measurements pr sec
-#define TMP_RATE8				0x07		//128 measurements pr sec
-//Temperature oversampling(3:0)
-#define	TMP_PRC1				0x00		//single
-#define	TMP_PRC2				0x01		//2   times
-#define	TMP_PRC3				0x02		//4   times 
-#define	TMP_PRC4				0x03		//8   times
-#define	TMP_PRC5				0x04		//16  times
-#define	TMP_PRC6				0x05		//32  times
-#define	TMP_PRC7				0x06		//64  times
-#define	TMP_PRC8				0x07		//128 times
+// 温度测量频率（6:4）
+#define TMP_RATE1				0x00		// 每秒 1 次测量
+#define TMP_RATE2				0x01		// 每秒 2 次测量
+#define TMP_RATE3				0x02		// 每秒 4 次测量
+#define TMP_RATE4				0x03		// 每秒 8 次测量
+#define TMP_RATE5				0x04		// 每秒 16 次测量
+#define TMP_RATE6				0x05		// 每秒 32 次测量
+#define TMP_RATE7				0x06		// 每秒 64 次测量
+#define TMP_RATE8				0x07		// 每秒 128 次测量
+// 温度过采样（3:0）
+#define	TMP_PRC1				0x00		// 单次采样
+#define	TMP_PRC2				0x01		// 2 倍
+#define	TMP_PRC3				0x02		// 4 倍
+#define	TMP_PRC4				0x03		// 8 倍
+#define	TMP_PRC5				0x04		// 16 倍
+#define	TMP_PRC6				0x05		// 32 倍
+#define	TMP_PRC7				0x06		// 64 倍
+#define	TMP_PRC8				0x07		// 128 倍
 
 uint8_t SPL_ReadOneReg(uint8_t addr);
 void SPL_WriteOneReg(uint8_t addr, uint8_t dat);
