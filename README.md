@@ -55,7 +55,7 @@ typedef struct {
 - [PageManager.h](./User/MiddleLayer/PageManager.h) / [PageManager.c](./User/MiddleLayer/PageManager.c)
 - [KeyTask.c](./User/Tasks/KeyTask.c) / [ScrRenewTask.c](./User/Tasks/ScrRenewTask.c)
 
-屏幕为 240 × 280、RGB565。LVGL 使用两块各占屏幕 1/10 的绘制缓冲，共 26.25 KiB。SPI + DMA 发送像素；当前发布版本的 flush 回调会等待 DMA 传输结束再通知 LVGL，未把它描述为完全异步的渲染。
+屏幕为 240 × 280、RGB565。LVGL 使用两块各占屏幕 1/10 的绘制缓冲，共 26.25 KiB。SPI + DMA 发送像素，flush 回调等待 DMA 传输结束，再调用 `lv_disp_flush_ready()`。
 
 源码：[lv_port_disp.c](./LVGL/examples/porting/lv_port_disp.c)、[LCD.c](./BSP/LCD.c)。
 
@@ -75,7 +75,7 @@ typedef struct {
 
 运行 → 空闲熄屏 → STOP 休眠。空闲时间通过软件定时器累计，操作会清零；持续空闲则关闭屏幕并在满足条件时进入 STOP。唤醒时恢复系统节拍和时钟，判断是否需要点亮屏幕，再初始化 LCD、恢复背光与触摸。
 
-当前工程实现运行、熄屏、休眠三种状态。原计划中的彻底关机状态不算作已实现功能。
+关机模式暂未实现。
 
 ## 开发环境
 
